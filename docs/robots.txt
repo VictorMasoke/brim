@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://victormasoke.github.io/brim/sitemap.xml

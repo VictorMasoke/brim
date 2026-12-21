@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brim: a free, lightweight notch app for macOS</title>
+<meta name="description" content="Brim turns the MacBook notch into Now Playing controls, a mechanical watch, your calendar, a focus timer, system stats and clipboard history. Free, native, about 4 MB, no tracking.">
+<meta name="keywords" content="macOS notch app, MacBook notch, Dynamic Island for Mac, now playing macOS, clipboard manager mac, pomodoro timer mac, menu bar app, Boring Notch alternative, SwiftUI">
+<link rel="canonical" href="https://victormasoke.github.io/brim/">
+<meta name="theme-color" content="#121A26">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brim">
+<meta property="og:title" content="Brim: your notch, wound and running">
+<meta property="og:description" content="A free, native macOS notch app: Now Playing, a mechanical watch, calendar, timer, system stats and clipboard history.">
+<meta property="og:url" content="https://victormasoke.github.io/brim/">
+<meta property="og:image" content="https://victormasoke.github.io/brim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brim: your notch, wound and running">
+<meta name="twitter:description" content="A free, native macOS notch app: Now Playing, a mechanical watch, calendar, timer, system stats and clipboard history.">
+<meta name="twitter:image" content="https://victormasoke.github.io/brim/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Brim",
+  "operatingSystem": "macOS 14 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.0.0",
+  "fileSize": "4MB",
+  "downloadUrl": "https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg",
+  "url": "https://victormasoke.github.io/brim/",
+  "image": "https://victormasoke.github.io/brim/assets/og.png",
+  "screenshot": "https://victormasoke.github.io/brim/assets/tab-music.png",
+  "description": "A lightweight notch app for macOS with Now Playing controls, a mechanical watch, calendar, focus timer, system stats and clipboard history.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Victor Masoke", "url": "https://github.com/VictorMasoke" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Brim free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Brim is free to download and use." } },
+    { "@type": "Question", "name": "Does Brim work on Macs without a notch?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On a Mac without a notch, Brim draws a small notch at the top centre of the screen and works the same way." } },
+    { "@type": "Question", "name": "Which music apps does Brim support?", "acceptedAnswer": { "@type": "Answer", "text": "Any app that reports what it is playing to macOS, including Spotify, Apple Music, Safari, Chrome, Arc and VLC." } },
+    { "@type": "Question", "name": "Does Brim collect my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Brim makes no network requests. Clipboard history and settings stay on your Mac." } }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The signature: a working notch. Hover (or tap) it. -->
+<div class="notch" id="notch" aria-label="Brim notch demo: hover to open">
+  <div class="notch-inner">
+    <span class="notch-time mono" id="notchTime">--:--</span>
+    <a href="https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg">Download</a>
+    <a href="https://github.com/VictorMasoke/brim">GitHub</a>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon-512.png" alt="" width="28" height="28"> Brim</a>
+  <nav class="mono">
+    <a href="#movement">Tour</a>
+    <a href="#complications">Features</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/VictorMasoke/brim">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow mono">Calibre BR-01 · macOS 14+ · Free</p>
+      <h1>Your notch,<br><em>wound and running.</em></h1>
+      <p class="lede">Brim is a small native app that lives in the MacBook notch. Hover it to see what's playing, check a mechanical watch, glance at your next meeting, start a focus timer, or grab something you copied an hour ago.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg">Download for Mac</a>
+        <a class="btn btn-line" href="https://github.com/VictorMasoke/brim">View source on GitHub</a>
+      </div>
+      <p class="fine mono">v1.0.0 · 4 MB · Apple silicon &amp; Intel</p>
+    </div>
+    <figure class="hero-watch">
+      <img src="assets/watch.png" alt="Brim's mechanical watch face with power reserve and an open-heart balance wheel" width="340" height="340">
+      <figcaption class="mono">Balance at 3 Hz · seconds tick 6×/s</figcaption>
+    </figure>
+  </section>
+
+  <section class="movement" id="movement">
+    <div class="section-head">
+      <span class="num mono">01</span>
+      <h2>Six tabs, one notch</h2>
+    </div>
+    <div class="tabs mono" role="tablist">
+      <button role="tab" aria-selected="true" data-shot="tab-music">Now Playing</button>
+      <button role="tab" data-shot="tab-clock">Watch</button>
+      <button role="tab" data-shot="tab-calendar">Calendar</button>
+      <button role="tab" data-shot="tab-timer">Timer</button>
+      <button role="tab" data-shot="tab-system">System</button>
+      <button role="tab" data-shot="tab-clipboard">Clipboard</button>
+    </div>
+    <div class="stage">
+      <img id="shot" src="assets/tab-music.png" alt="Brim expanded in the notch showing the Now Playing tab" width="1240" height="452">
+    </div>
+    <p class="caption" id="caption">Artwork, play and pause, skip and drag-to-seek for Spotify, Music, Safari, Chrome and more. The bar takes its colour from the album art.</p>
+  </section>
+
+  <section id="complications">
+    <div class="section-head">
+      <span class="num mono">02</span>
+      <h2>Complications</h2>
+    </div>
+    <dl class="spec">
+      <div><dt>Now Playing</dt><dd>Controls for any player that reports to macOS, with seeking and artwork-matched colour.</dd><dd class="mono">any player</dd></div>
+      <div><dt>Mechanical watch</dt><dd>Steel case, sunburst dial, power reserve, date window and an open heart showing the balance wheel and gear train.</dd><dd class="mono">21,600 bph</dd></div>
+      <div><dt>Calendar</dt><dd>This month at a glance and your next three days, with a Join button for Zoom, Meet and Teams links.</dd><dd class="mono">read-only</dd></div>
+      <div><dt>Focus timer</dt><dd>Presets from 5 to 60 minutes. The countdown sits beside the closed notch, and the notch opens when time is up.</dd><dd class="mono">5–99 min</dd></div>
+      <div><dt>System</dt><dd>CPU, memory, disk and battery, read only while you're looking.</dd><dd class="mono">2 s refresh</dd></div>
+      <div><dt>Clipboard history</dt><dd>Your recent copies as cards. Click to copy again, pin what matters. Password-manager copies are skipped.</dd><dd class="mono">up to 200</dd></div>
+    </dl>
+  </section>
+
+  <section class="closed">
+    <div class="section-head">
+      <span class="num mono">03</span>
+      <h2>Quiet when closed</h2>
+    </div>
+    <p class="body-col">When music or a timer is running, Brim widens the notch just enough to show it. Otherwise it's simply your notch.</p>
+    <div class="live">
+      <figure><img src="assets/live-music.png" alt="Closed notch showing album artwork and a moving equaliser" width="760" height="96"><figcaption class="mono">Music playing</figcaption></figure>
+      <figure><img src="assets/live-timer.png" alt="Closed notch showing a focus timer counting down" width="760" height="96"><figcaption class="mono">Timer running</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="mac">
+    <div class="section-head">
+      <span class="num mono">04</span>
+      <h2>A proper Mac app</h2>
+    </div>
+    <p class="body-col">A native Settings window, a menu bar icon, launch at login, and a welcome screen that explains everything before Brim starts.</p>
+    <div class="pair">
+      <img src="assets/settings-general.png" alt="Brim Settings window, General pane" loading="lazy" width="1040" height="1328">
+      <img src="assets/welcome.png" alt="Brim welcome window" loading="lazy" width="960" height="1256">
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="section-head">
+      <span class="num mono">05</span>
+      <h2>Specifications</h2>
+    </div>
+    <table class="specs mono">
+      <tr><th>Size</th><td>About 4 MB, universal (Apple silicon + Intel)</td></tr>
+      <tr><th>Memory</th><td>About 40 MB when idle</td></tr>
+      <tr><th>CPU</th><td>Under 1% when idle. The watch only redraws while it's on screen.</td></tr>
+      <tr><th>Requires</th><td>macOS 14 Sonoma or later. Notch optional.</td></tr>
+      <tr><th>Network</th><td>None. No accounts, analytics or tracking.</td></tr>
+      <tr><th>Built with</th><td>Swift, SwiftUI, AppKit. No third-party code.</td></tr>
+      <tr><th>Price</th><td>Free</td></tr>
+    </table>
+  </section>
+
+  <section id="install">
+    <div class="section-head">
+      <span class="num mono">06</span>
+      <h2>Install</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="mono">1</span><div>Download <a href="https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg">Brim.dmg</a> and drag Brim into Applications.</div></li>
+      <li><span class="mono">2</span><div>Brim isn't notarised by Apple yet, so the first time, right-click Brim in Applications and choose <b>Open</b>. Or run:
+        <pre class="mono"><code>xattr -dr com.apple.quarantine /Applications/Brim.app</code></pre></div></li>
+      <li><span class="mono">3</span><div>Accept the terms on the welcome screen, then move your pointer to the notch.</div></li>
+    </ol>
+    <p class="fine">Prefer to build it yourself? Clone the repo and run <code class="mono">./build.sh install</code>. The Xcode Command Line Tools are all you need.</p>
+  </section>
+
+  <section id="faq">
+    <div class="section-head">
+      <span class="num mono">07</span>
+      <h2>Questions</h2>
+    </div>
+    <details><summary>Is Brim free?</summary><p>Yes. Brim is free to download and use.</p></details>
+    <details><summary>Does it work on Macs without a notch?</summary><p>Yes. Brim draws a small notch at the top centre of the screen and works the same way.</p></details>
+    <details><summary>Which music apps are supported?</summary><p>Any app that reports what's playing to macOS, including Spotify, Apple Music, Safari, Chrome, Arc and VLC.</p></details>
+    <details><summary>Does Brim collect my data?</summary><p>No. It makes no network requests. Clipboard history is saved only on your Mac, and you can clear it any time. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>How is it different from other notch apps like Boring Notch?</summary><p>Brim is built to stay small: one native binary with no dependencies, about 40 MB of memory, and features that only run while you're looking at them. It also has its own extras, including a mechanical watch, a calendar with Join links, a focus timer and system stats.</p></details>
+    <details><summary>Why does macOS warn me when I first open it?</summary><p>Brim isn't notarised by Apple yet. The source is open on GitHub, so you can read it or build it yourself.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><img src="assets/icon-512.png" alt="" width="40" height="40"><span>Brim</span></div>
+  <nav class="mono">
+    <a href="https://github.com/VictorMasoke/brim">Source</a>
+    <a href="https://github.com/VictorMasoke/brim/releases">Releases</a>
+    <a href="https://github.com/VictorMasoke/brim/issues">Report an issue</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+  <p class="fine">© 2026 Brim. Not affiliated with Apple Inc. Mac and macOS are trademarks of Apple Inc.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

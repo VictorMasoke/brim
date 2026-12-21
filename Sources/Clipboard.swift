@@ -59,6 +59,19 @@ final class ClipboardModel: ObservableObject {
         save()
     }
 
+    /// In-memory sample items for screenshots; never saved.
+    func loadDemo() {
+        timer?.invalidate()
+        let now = Date()
+        items = [
+            ClipItem(text: "https://github.com/VictorMasoke/brim", date: now.addingTimeInterval(-40)),
+            ClipItem(text: "Meet at the café on Second Street at 6 — I'll bring the prints.", date: now.addingTimeInterval(-300)),
+            ClipItem(text: "func greet(_ name: String) -> String {\n    \"Hello, \\(name)!\"\n}", date: now.addingTimeInterval(-1500)),
+            ClipItem(text: "Q4 launch checklist: icons, release notes, screenshots, website", date: now.addingTimeInterval(-4000), pinned: true),
+            ClipItem(text: "#F28C28", date: now.addingTimeInterval(-9000)),
+        ]
+    }
+
     func copy(_ item: ClipItem) {
         let pb = NSPasteboard.general
         pb.clearContents()

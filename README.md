@@ -1,40 +1,221 @@
-# Brim
+<div align="center">
 
-A light, native notch app for macOS. Hover the notch to open it.
+<img src="docs/assets/icon-512.png" width="128" height="128" alt="Brim app icon">
 
-| Tab | What it does |
-| --- | --- |
-| Now Playing | Artwork, play/pause, skip and drag-to-seek for any player (Spotify, Music, browsers, VLC…). The tint comes from the album art. |
-| Watch | A mechanical watch: steel case, sunburst dial, power reserve, and an open-heart window with the balance wheel beating at 3 Hz. The seconds hand ticks 6×/s like a 21,600 bph movement. |
-| Calendar | This month plus your next 3 days of events, with a **Join** button for Zoom/Meet/Teams links. |
-| Timer | A focus timer with presets. It counts down around the closed notch and pops open when done. |
-| System | CPU, memory, disk and battery rings. They only update while the tab is open. |
-| Clipboard | Recent copies as cards. Click one to copy it again, pin to keep it. Password-manager copies are skipped. |
+# Brim: a lightweight notch app for macOS
 
-When music or the timer is running, the closed notch shows artwork, an equalizer or a countdown.
+**Turn the MacBook notch into Now Playing controls, a mechanical watch, your calendar, a focus timer, system stats and clipboard history.**
+Native Swift. About 4 MB. No tracking. Free.
 
-It's a full Mac app: native Settings window (⌘,), menu bar icon, launch at login, a welcome screen with
-Terms of Service and Privacy Policy, and an app icon. No network, no tracking. About 2.5 MB on disk,
-about 40 MB of memory, and under 1% CPU when idle.
+[**Download for Mac**](https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg) ·
+[Website](https://victormasoke.github.io/brim/) ·
+[Releases](https://github.com/VictorMasoke/brim/releases) ·
+[Report an issue](https://github.com/VictorMasoke/brim/issues)
 
-## Build
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-121A26?logo=apple&logoColor=white)
+![Universal](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-121A26)
+![Swift](https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-E8741E?logo=swift&logoColor=white)
+![Size](https://img.shields.io/badge/size-~4%20MB-121A26)
+[![Latest release](https://img.shields.io/github/v/release/VictorMasoke/brim?color=E8741E)](https://github.com/VictorMasoke/brim/releases/latest)
+
+<img src="docs/assets/tab-music.png" width="820" alt="Brim open in the MacBook notch, showing Now Playing with album artwork, a progress bar and playback controls">
+
+</div>
+
+---
+
+## Contents
+
+- [What is Brim?](#what-is-brim)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Download and install](#download-and-install)
+- [Usage](#usage)
+- [Settings](#settings)
+- [Privacy](#privacy)
+- [Performance](#performance)
+- [Build from source](#build-from-source)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [Releasing a new version](#releasing-a-new-version)
+- [Roadmap](#roadmap)
+- [FAQ](#faq)
+- [Legal](#legal)
+
+## What is Brim?
+
+Brim is a **free, open-source macOS notch app**. It works like a Dynamic Island for the Mac. Move your pointer to the notch and it opens into a small panel. Move away and it closes. When music or a timer is running, the closed notch shows it quietly on either side.
+
+It's built to be a **lightweight alternative to notch apps like Boring Notch**: one native binary with no dependencies, about 40 MB of memory when idle, and features that only do work while you're looking at them.
+
+## Features
+
+| | Tab | What it does |
+|---|---|---|
+| 🎵 | **Now Playing** | Artwork, play/pause, skip and **drag-to-seek** for any player that reports to macOS: Spotify, Apple Music, Safari, Chrome, Arc, VLC and more. Controls take their colour from the album art. |
+| ⌚ | **Mechanical watch** | Steel case, sunburst dial, power reserve, date window and an **open-heart window** showing the balance wheel beating at 3 Hz and the gear train turning. The seconds hand ticks 6× a second like a 21,600 bph movement. |
+| 📅 | **Calendar** | This month at a glance plus your next three days of events. Meetings with Zoom, Google Meet, Teams, Webex or Whereby links get a one-click **Join** button. |
+| ⏱ | **Focus timer** | Pomodoro-style presets (5–60 min) with ±1 min nudges. The countdown sits beside the closed notch, and the notch opens with a chime when time is up. |
+| 📊 | **System** | CPU, memory, disk and battery rings, plus uptime and thermal state. Only read while the tab is open. |
+| 📋 | **Clipboard history** | Recent copies as cards (text, links, code and images). Click to copy again, pin to keep. Copies that password managers mark as concealed are skipped. |
+
+It's also a full Mac app:
+
+- Native **Settings** window (⌘,) with General, Tabs, Clipboard, About and Legal panes
+- **Menu bar icon** (optional), **launch at login**, haptic feedback
+- **Welcome screen** with Terms of Service and Privacy Policy on first launch
+- Works on **Macs without a notch**: Brim draws a small notch at the top of the screen
+- **Universal binary** for Apple silicon and Intel
+
+## Screenshots
+
+| Watch | Calendar |
+|---|---|
+| <img src="docs/assets/tab-clock.png" alt="Brim mechanical watch tab with power reserve and open-heart balance wheel"> | <img src="docs/assets/tab-calendar.png" alt="Brim calendar tab with month grid and upcoming meetings with Join buttons"> |
+| **Timer** | **System** |
+| <img src="docs/assets/tab-timer.png" alt="Brim focus timer tab with presets and a countdown ring"> | <img src="docs/assets/tab-system.png" alt="Brim system tab with CPU, memory, disk and battery gauges"> |
+| **Clipboard** | **Closed notch** |
+| <img src="docs/assets/tab-clipboard.png" alt="Brim clipboard history tab with copied text cards"> | <img src="docs/assets/live-music.png" alt="Closed notch showing album art and an equaliser"><br><img src="docs/assets/live-timer.png" alt="Closed notch showing a timer countdown"> |
+
+<p align="center">
+  <img src="docs/assets/settings-general.png" width="400" alt="Brim Settings window, General pane">
+  <img src="docs/assets/welcome.png" width="370" alt="Brim welcome screen">
+</p>
+
+## Download and install
+
+1. Download **[Brim.dmg](https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg)** from the [latest release](https://github.com/VictorMasoke/brim/releases/latest).
+2. Open it and drag **Brim** into **Applications**.
+3. Brim isn't notarised by Apple yet, so the first time, **right-click Brim → Open**. Or run:
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Brim.app
+   ```
+4. Accept the terms on the welcome screen, then move your pointer to the notch.
+
+**Requirements:** macOS 14 Sonoma or later, Apple silicon or Intel.
+
+## Usage
+
+| Action | How |
+|---|---|
+| Open Brim | Move the pointer to the notch |
+| Close Brim | Move the pointer away |
+| Switch tabs | Click the icons at the top left of the panel |
+| Seek a track | Drag the progress bar |
+| Open the playing app | Click the album artwork |
+| Copy a clipboard item again | Click its card. Hover it to pin or delete. |
+| Settings | `…` in the panel, the menu bar icon, or ⌘, |
+| Quit | `…` → Quit Brim, or the menu bar icon |
+
+## Settings
+
+| Pane | Options |
+|---|---|
+| General | Launch at login · menu bar icon · open delay · haptics · show music/timer around the closed notch · artwork tint · 24-hour time · timer sound |
+| Tabs | Turn each tab on or off · calendar permission |
+| Clipboard | History size (20–200) · keep images · ignore concealed items · clear history |
+| About / Legal | Version, links, Terms of Service, Privacy Policy |
+
+## Privacy
+
+Brim **makes no network requests** and has no accounts, analytics or ads.
+
+- Clipboard text is stored only in `~/Library/Application Support/Brim/clipboard.json`. Images stay in memory only.
+- Calendar access is optional and read-only.
+- Now Playing information is read live and never saved.
+
+Read the full [Privacy Policy](https://victormasoke.github.io/brim/privacy.html).
+
+## Performance
+
+| | |
+|---|---|
+| App size | ~4 MB (universal) |
+| Memory | ~40 MB idle |
+| CPU | < 1% idle. Animations and polling only run while their view is visible. |
+| Clipboard polling | `changeCount` check every 0.6 s, with timer tolerance |
+
+## Build from source
+
+You only need the **Xcode Command Line Tools**. Full Xcode is not required.
 
 ```sh
-./build.sh           # → build/Brim.app
-./build.sh install   # copy to /Applications and launch
+git clone https://github.com/VictorMasoke/brim.git
+cd brim
+./build.sh            # → build/Brim.app (universal)
+./build.sh install    # copy to /Applications and launch
+./build.sh release    # also make build/Brim-<version>.dmg and .zip
 ```
 
-Needs only the Xcode Command Line Tools. Their toolchain lacks SwiftUI's macro plugin, so view state
-uses the small `@Local` wrapper in `Sources/Local.swift` instead of `@State`.
+> The Command Line Tools ship without SwiftUI's macro plugin, so `@State` doesn't compile. View-local state uses the small `@Local` property wrapper in `Sources/Local.swift` instead.
 
-## How Now Playing works
+Developer flags:
 
-Since macOS 15.4, MediaRemote only answers Apple-signed processes. `Adapter/MediaAdapter.m` is built as
-a dylib, loaded into `/usr/bin/perl` (a platform binary), and streams JSON lines back to the app. It
-takes `toggle`, `next`, `prev` and `seek <s>` commands on stdin.
+| Flag | Purpose |
+|---|---|
+| `--preview <tab>` | Keep the notch open on a tab |
+| `--snapshot <dir>` | Render every tab and Settings pane to PNGs |
+| `--shots <dir>` | Capture the README/website screenshots with demo data |
+| `--make-icon <png>` | Render the 1024 px app icon |
 
-## Development
+## How it works
 
-- `Brim --preview <tab>` keeps the notch open on a tab.
-- `Brim --snapshot <dir>` renders every tab, the Settings panes and the welcome screen to PNGs. No Screen Recording permission needed.
-- `Brim --make-icon <png>` renders the 1024px icon. `AppIcon.icns` is built from it with `iconutil`.
+- **Notch window:** a borderless, non-activating `NSPanel` above the menu bar on every Space. Global mouse-move monitors decide when to open and close it. Mouse events pass straight through while it's closed.
+- **Now Playing:** since macOS 15.4, MediaRemote only answers Apple-signed processes. `Adapter/MediaAdapter.m` is built as a dylib, loaded into `/usr/bin/perl` (a platform binary), and streams JSON lines back to the app. It takes `toggle`, `next`, `prev` and `seek <s>` commands on stdin. This is the same approach other notch apps use.
+- **Watch:** a single SwiftUI `Canvas` inside a `TimelineView` at 30 fps that only exists while the Watch tab is visible.
+- **Calendar:** EventKit, read-only. **System:** `host_statistics`, IOKit power sources and volume resource values.
+
+## Project structure
+
+```
+Adapter/MediaAdapter.m   MediaRemote bridge loaded into /usr/bin/perl
+Sources/
+  main.swift             App entry
+  Notch.swift            App delegate, notch panel, hover logic, windows, menu bar item
+  RootView.swift         Notch shape, header, live activity
+  NowPlaying.swift       Media model and Now Playing tab
+  Clock.swift            Mechanical watch and digital readout
+  CalendarTab.swift      EventKit model, month grid, events
+  Timer.swift            Focus timer
+  System.swift           CPU / memory / disk / battery
+  Clipboard.swift        Clipboard history
+  Settings.swift         Settings panes, welcome window, icon renderer
+  Legal.swift            Terms of Service and Privacy Policy text
+  Prefs.swift            Preferences and tab definitions
+  Local.swift            @State replacement for the Command Line Tools
+docs/                    Website (GitHub Pages)
+build.sh                 Build, install and release script
+```
+
+## Releasing a new version
+
+1. Bump `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist`.
+2. `./build.sh release`
+3. `gh release create vX.Y.Z build/Brim-X.Y.Z.dmg build/Brim-X.Y.Z.zip` and upload a copy named `Brim.dmg`, so the website's download link always gets the latest version.
+
+## Roadmap
+
+- [ ] File shelf: drag files onto the notch to hold them
+- [ ] Weather (optional, the only feature that would use the network)
+- [ ] Quick notes
+- [ ] World clocks
+- [ ] Notarised builds and automatic updates
+
+## FAQ
+
+**Is Brim free?** Yes.
+
+**Does it work without a notch?** Yes. It draws a small notch at the top centre of the screen.
+
+**Which players work?** Anything that reports to macOS Now Playing: Spotify, Apple Music, Safari, Chrome, Arc, VLC, IINA and more.
+
+**Why does macOS warn me on first launch?** Brim isn't notarised yet. Right-click → Open, or build it yourself from source.
+
+**Does it slow my Mac down?** No. It idles under 1% CPU, and features only run while you're looking at them.
+
+## Legal
+
+© 2026 Brim. All rights reserved. The source is published for transparency and personal builds; see the [Terms of Service](https://victormasoke.github.io/brim/terms.html).
+Brim is not affiliated with Apple Inc. Mac and macOS are trademarks of Apple Inc. Brim uses private macOS frameworks that may change between macOS releases.
+
+<sub>Keywords: macOS notch app, MacBook notch utility, Dynamic Island for Mac, now playing menu bar, Spotify notch controls, clipboard manager for Mac, pomodoro timer Mac, mechanical watch widget, Boring Notch alternative, SwiftUI notch.</sub>

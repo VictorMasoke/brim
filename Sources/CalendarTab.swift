@@ -2,13 +2,24 @@ import AppKit
 import EventKit
 import SwiftUI
 
+struct DisplayEvent: Identifiable {
+    let id: String
+    let title: String
+    let start: Date
+    let end: Date
+    let allDay: Bool
+    let color: Color
+    let joinURL: URL?
+}
+
 final class CalendarModel: ObservableObject {
     private let store = EKEventStore()
-    @Published var events: [EKEvent] = []
+    @Published var events: [DisplayEvent] = []
     @Published var status = EKEventStore.authorizationStatus(for: .event)
     private var observing = false
+    var demo = false
 
-    var hasAccess: Bool { status == .fullAccess }
+    var hasAccess: Bool { demo || status == .fullAccess }
 
     func requestAccess() {
         NSApp.activate(ignoringOtherApps: true)
@@ -21,6 +32,7 @@ final class CalendarModel: ObservableObject {
     }
 
     func reload() {
+        guard !demo else { return }
         status = EKEventStore.authorizationStatus(for: .event)
         guard hasAccess else { return }
         if !observing {
@@ -30,7 +42,10 @@ final class CalendarModel: ObservableObject {
         let now = Date()
         let end = Calendar.current.date(byAdding: .day, value: 3, to: Calendar.current.startOfDay(for: now))!
         let pred = store.predicateForEvents(withStart: now.addingTimeInterval(-12 * 3600), end: end, calendars: nil)
-        events = store.events(matching: pred).filter { $0.endDate > now }.sorted { $0.startDate < $1.startDate }.prefix(12).map { $0 }
+        events = store.events(matching: pred).filter { $0.endDate > now }.sorted { $0.startDate < $1.startDate }.prefix(12).map {
+            DisplayEvent(id: $0.calendarItemIdentifier, title: $0.title ?? "Untitled", start: $0.startDate, end: $0.endDate,
+                         allDay: $0.isAllDay, color: Color(nsColor: $0.calendar.color), joinURL: Self.joinURL(for: $0))
+        }
     }
 
     static func joinURL(for e: EKEvent) -> URL? {
@@ -75,7 +90,7 @@ struct CalendarPane: View {
                 } else {
                     ScrollView(.vertical, showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 6) {
-                            ForEach(model.events, id: \.calendarItemIdentifier) { EventRow(event: $0) }
+                            ForEach(model.events) { EventRow(event: $0) }
                         }
                     }
                 }
@@ -88,18 +103,18 @@ struct CalendarPane: View {
 }
 
 struct EventRow: View {
-    let event: EKEvent
+    let event: DisplayEvent
     var body: some View {
         let now = Date()
-        let ongoing = event.startDate <= now && event.endDate > now
+        let ongoing = event.start <= now && event.end > now
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 2).fill(Color(nsColor: event.calendar.color)).frame(width: 3, height: 30)
+            RoundedRectangle(cornerRadius: 2).fill(event.color).frame(width: 3, height: 30)
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.title ?? "Untitled").font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                Text(event.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
                 Text(when(now: now, ongoing: ongoing)).font(.system(size: 10.5)).foregroundStyle(ongoing ? Color.watchAccent : .white.opacity(0.5))
             }
             Spacer(minLength: 4)
-            if let url = CalendarModel.joinURL(for: event) {
+            if let url = event.joinURL {
                 Button { NSWorkspace.shared.open(url) } label: {
                     Label("Join", systemImage: "video.fill").font(.system(size: 10.5, weight: .semibold))
                         .padding(.horizontal, 9).padding(.vertical, 4)
@@ -113,12 +128,12 @@ struct EventRow: View {
     }
 
     private func when(now: Date, ongoing: Bool) -> String {
-        if event.isAllDay { return "All day" + (Calendar.current.isDateInToday(event.startDate) ? "" : " · " + dayName(event.startDate)) }
-        let time = event.startDate.formatted(date: .omitted, time: .shortened) + " – " + event.endDate.formatted(date: .omitted, time: .shortened)
-        if ongoing { return "Now · ends " + event.endDate.formatted(date: .omitted, time: .shortened) }
-        let mins = Int(event.startDate.timeIntervalSince(now) / 60)
+        if event.allDay { return "All day" + (Calendar.current.isDateInToday(event.start) ? "" : " · " + dayName(event.start)) }
+        let time = event.start.formatted(date: .omitted, time: .shortened) + " – " + event.end.formatted(date: .omitted, time: .shortened)
+        if ongoing { return "Now · ends " + event.end.formatted(date: .omitted, time: .shortened) }
+        let mins = Int(event.start.timeIntervalSince(now) / 60)
         if mins < 60 { return "In \(max(mins, 1)) min · " + time }
-        return Calendar.current.isDateInToday(event.startDate) ? time : dayName(event.startDate) + " · " + time
+        return Calendar.current.isDateInToday(event.start) ? time : dayName(event.start) + " · " + time
     }
     private func dayName(_ d: Date) -> String {
         Calendar.current.isDateInTomorrow(d) ? "Tomorrow" : d.formatted(.dateTime.weekday(.wide))

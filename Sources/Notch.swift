@@ -65,6 +65,9 @@ final class NotchPanel: NSPanel {
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
             startNotch(); snapshot(to: URL(fileURLWithPath: CommandLine.arguments[i + 1])); return
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--shots"), i + 1 < CommandLine.arguments.count {
+            marketingShots(to: URL(fileURLWithPath: CommandLine.arguments[i + 1])); return
+        }
         if prefs.acceptedTerms < Prefs.termsVersion { showWelcome() } else { startNotch() }
     }
 
@@ -257,6 +260,63 @@ final class NotchPanel: NSPanel {
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { [weak self] _ in
             // Closing the welcome window without agreeing quits, as the notch can't run without accepted terms.
             if let self, self.prefs.acceptedTerms < Prefs.termsVersion { NSApp.terminate(nil) }
+        }
+    }
+
+    /// Captures real windows with demo data for the README and website.
+    private func marketingShots(to dir: URL) {
+        startNotch()
+        player.stop(); player.loadDemo()
+        clipboard.loadDemo()
+        timer.set(minutes: 25)
+        calendar.demo = true
+        let cal = Calendar.current, today = cal.startOfDay(for: Date())
+        func at(_ day: Int, _ h: Int, _ m: Int) -> Date { cal.date(byAdding: .minute, value: (day * 24 + h) * 60 + m, to: today)! }
+        let now = Date()
+        calendar.events = [
+            DisplayEvent(id: "1", title: "Design review", start: now.addingTimeInterval(-900), end: now.addingTimeInterval(1800), allDay: false,
+                         color: .blue, joinURL: URL(string: "https://meet.google.com/abc-defg-hij")),
+            DisplayEvent(id: "2", title: "Lunch with Tari", start: now.addingTimeInterval(5400), end: now.addingTimeInterval(9000), allDay: false,
+                         color: .orange, joinURL: nil),
+            DisplayEvent(id: "3", title: "Release Brim 1.0", start: at(1, 10, 0), end: at(1, 11, 0), allDay: false,
+                         color: .green, joinURL: URL(string: "https://zoom.us/j/123")),
+        ]
+        var steps: [(String, () -> Void)] = []
+        steps.append(("live-music", { self.setExpanded(false) }))
+        for t in Tab.allCases { steps.append(("tab-\(t.rawValue)", { self.state.tab = t; self.setExpanded(true) })) }
+        steps.append(("live-timer", { self.setExpanded(false); self.player.isPlaying = false; self.timer.startPause() }))
+        let wr = ImageRenderer(content: MechanicalWatch(date: cal.date(bySettingHour: 10, minute: 9, second: 36, of: now)!).frame(width: 340, height: 340))
+        wr.scale = 2
+        if let img = wr.nsImage, let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
+            try? rep.representation(using: .png, properties: [:])?.write(to: dir.appendingPathComponent("watch.png"))
+        }
+        state.menuOpen = true   // keep the pointer from collapsing the panel
+        @MainActor func run(_ i: Int) {
+            guard i < steps.count else { return windowsShots(dir) }
+            steps[i].1()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { [self] in
+                capture(panel, to: dir.appendingPathComponent(steps[i].0 + ".png")); run(i + 1)
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { run(0) }
+    }
+
+    private func windowsShots(_ dir: URL) {
+        timer.reset()
+        showWelcome()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [self] in
+            if let w = welcomeWindow { capture(w, to: dir.appendingPathComponent("welcome.png")); w.orderOut(nil) }
+            var panes: [SettingsPane] = [.general, .tabs, .legal]
+            @MainActor func next() {
+                guard let p = panes.first else { NSApp.terminate(nil); return }
+                panes.removeFirst()
+                showSettings(pane: p)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [self] in
+                    if let w = settingsWindow { capture(w, to: dir.appendingPathComponent("settings-\(p.rawValue).png")) }
+                    next()
+                }
+            }
+            next()
         }
     }
 

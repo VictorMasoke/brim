@@ -1,0 +1,133 @@
+:root {
+  --paper: #EBEDF0;
+  --paper-2: #E1E4E9;
+  --ink: #121A26;
+  --ink-2: #4A5566;
+  --rule: #C9CED6;
+  --steel: #8A93A1;
+  --hand: #E8741E;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --u: 8px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
+code { font-family: var(--mono); font-size: .88em; }
+
+/* ── The notch ─────────────────────────────── */
+.notch {
+  position: fixed; top: 0; left: 50%; z-index: 50;
+  width: 184px; height: 30px; transform: translateX(-50%);
+  background: #000; border-radius: 0 0 14px 14px;
+  transition: width .45s cubic-bezier(.3,1.35,.5,1), height .45s cubic-bezier(.3,1.35,.5,1), border-radius .3s;
+  overflow: hidden; cursor: default; outline: none;
+}
+.notch::before, .notch::after { /* concave flares where the notch meets the screen edge */
+  content: ""; position: absolute; top: 0; width: 8px; height: 8px;
+}
+.notch:hover, .notch:focus-within, .notch.open { width: 380px; height: 64px; border-radius: 0 0 22px 22px; }
+.notch-inner {
+  position: absolute; inset: auto 0 0 0; height: 34px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px; opacity: 0; transition: opacity .2s;
+}
+.notch:hover .notch-inner, .notch:focus-within .notch-inner, .notch.open .notch-inner { opacity: 1; transition-delay: .12s; }
+.notch-inner a { color: #fff; font: 500 13px var(--sans); text-decoration: none; }
+.notch-inner a:hover { color: var(--hand); }
+.notch-time { color: var(--hand); }
+
+/* ── Layout ───────────────────────────────── */
+.top, main, footer { width: min(1120px, 100% - 6 * var(--u)); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: calc(7 * var(--u)) 0 calc(2 * var(--u)); }
+.brand { display: flex; align-items: center; gap: var(--u); font: 400 26px var(--serif); text-decoration: none; }
+.top nav { display: flex; gap: calc(3 * var(--u)); }
+.top nav a, footer nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover, footer nav a:hover { color: var(--ink); }
+
+section { padding: calc(12 * var(--u)) 0; border-top: 1px solid var(--rule); }
+.section-head { display: flex; align-items: baseline; gap: calc(3 * var(--u)); margin-bottom: calc(4 * var(--u)); }
+.num { color: var(--hand); }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+h1 { font-size: clamp(52px, 8vw, 104px); line-height: .95; }
+h1 em { color: var(--ink-2); }
+h2 { font-size: clamp(36px, 4.5vw, 56px); line-height: 1; }
+.eyebrow { color: var(--ink-2); text-transform: uppercase; margin-bottom: calc(3 * var(--u)); }
+.lede { max-width: 34em; margin-top: calc(3 * var(--u)); color: var(--ink-2); font-size: 19px; }
+.body-col { max-width: 36em; color: var(--ink-2); margin-bottom: calc(5 * var(--u)); }
+.fine { color: var(--steel); font-size: 13px; margin-top: calc(2 * var(--u)); }
+
+/* ── Hero ─────────────────────────────────── */
+.hero { border-top: 0; display: grid; grid-template-columns: 1.25fr .75fr; gap: calc(6 * var(--u)); align-items: center; padding-top: calc(8 * var(--u)); }
+.actions { display: flex; flex-wrap: wrap; gap: calc(2 * var(--u)); margin-top: calc(5 * var(--u)); }
+.btn { display: inline-block; padding: calc(2 * var(--u)) calc(3 * var(--u)); font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--ink); }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: #000; }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.hero-watch { text-align: center; }
+.hero-watch img { margin-inline: auto; width: min(340px, 100%); }
+.hero-watch figcaption { color: var(--steel); margin-top: calc(2 * var(--u)); }
+
+/* ── Tour ─────────────────────────────────── */
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-bottom: calc(5 * var(--u)); }
+.tabs button {
+  font: inherit; background: none; border: 0; padding: calc(1.5 * var(--u)) calc(2.5 * var(--u)); color: var(--ink-2); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--hand); }
+.stage { background: var(--paper-2); padding: calc(5 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)); }
+.stage img { margin-inline: auto; width: 100%; max-width: 940px; transition: opacity .18s; }
+.caption { max-width: 40em; color: var(--ink-2); margin-top: calc(3 * var(--u)); }
+
+/* ── Spec list ────────────────────────────── */
+.spec > div { display: grid; grid-template-columns: 220px 1fr 140px; gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) 0; border-bottom: 1px solid var(--rule); }
+.spec dt { font: 400 26px/1.1 var(--serif); }
+.spec dd { color: var(--ink-2); }
+.spec dd.mono { color: var(--steel); text-align: right; }
+.spec > div:last-child { border-bottom: 0; }
+
+.live { display: grid; gap: calc(3 * var(--u)); }
+.live figure { background: var(--paper-2); padding: calc(3 * var(--u)) 0 calc(2 * var(--u)); }
+.live img { margin-inline: auto; width: min(560px, 100%); }
+.live figcaption { text-align: center; color: var(--steel); margin-top: var(--u); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: start; }
+.pair img { border: 1px solid var(--rule); }
+
+.specs { width: 100%; border-collapse: collapse; }
+.specs th, .specs td { text-align: left; padding: calc(2 * var(--u)) 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.specs th { width: 200px; color: var(--steel); font-weight: 400; text-transform: uppercase; }
+
+.steps { list-style: none; padding: 0; display: grid; gap: calc(3 * var(--u)); max-width: 46em; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; gap: calc(2 * var(--u)); }
+.steps li > span { color: var(--hand); }
+pre { background: var(--ink); color: var(--paper); padding: calc(2 * var(--u)) calc(2.5 * var(--u)); margin-top: calc(1.5 * var(--u)); overflow-x: auto; }
+
+details { border-bottom: 1px solid var(--rule); padding: calc(2.5 * var(--u)) 0; max-width: 50em; }
+summary { cursor: pointer; font: 400 24px var(--serif); list-style: none; }
+summary::after { content: "+"; float: right; font-family: var(--mono); color: var(--steel); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--ink-2); margin-top: var(--u); }
+
+footer { border-top: 1px solid var(--ink); padding: calc(6 * var(--u)) 0 calc(8 * var(--u)); display: grid; gap: calc(2 * var(--u)); }
+.foot-brand { display: flex; align-items: center; gap: calc(1.5 * var(--u)); font: 400 32px var(--serif); }
+footer nav { display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); }
+
+/* ── Legal pages ──────────────────────────── */
+.legal { max-width: 44em; padding-top: calc(4 * var(--u)); border: 0; }
+.legal h1 { font-size: clamp(44px, 6vw, 72px); margin-bottom: calc(3 * var(--u)); }
+.legal h2 { font-size: 28px; margin: calc(5 * var(--u)) 0 var(--u); }
+.legal p { color: var(--ink-2); margin-bottom: calc(2 * var(--u)); }
+
+@media (max-width: 820px) {
+  .top nav a:not(:last-child) { display: none; }
+  .hero, .pair { grid-template-columns: 1fr; }
+  .spec > div { grid-template-columns: 1fr; gap: var(--u); }
+  .spec dd.mono { text-align: left; }
+  .stage { padding: calc(2 * var(--u)); }
+  .specs th { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .notch, .notch-inner, .stage img { transition: none; } }

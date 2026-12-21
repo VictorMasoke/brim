@@ -72,6 +72,27 @@ final class NowPlayingModel: ObservableObject {
 
     func stop() { stopped = true; process?.terminate() }
 
+    /// Sample track for screenshots, so nothing personal ends up in marketing images.
+    func loadDemo() {
+        stopped = true
+        title = "Night Drive"; artist = "Lumen Coast"; album = "Afterglow"
+        duration = 214; elapsed = 82; sampledAt = Date(); rate = 1; isPlaying = true
+        bundleID = "com.apple.Music"
+        let size = NSSize(width: 300, height: 300)
+        let img = NSImage(size: size, flipped: false) { r in
+            NSColor(red: 0.93, green: 0.42, blue: 0.24, alpha: 1).setFill(); r.fill()
+            NSColor(red: 0.16, green: 0.12, blue: 0.3, alpha: 1).setFill()
+            NSBezierPath(rect: NSRect(x: 0, y: 0, width: 300, height: 120)).fill()
+            NSColor(red: 1, green: 0.85, blue: 0.55, alpha: 1).setFill()
+            NSBezierPath(ovalIn: NSRect(x: 95, y: 70, width: 110, height: 110)).fill()
+            NSColor(red: 0.16, green: 0.12, blue: 0.3, alpha: 1).setFill()
+            for i in 0..<5 { NSBezierPath(rect: NSRect(x: 0, y: 112 - i * 9, width: 300, height: 4)).fill() }
+            return true
+        }
+        artwork = img
+        accent = Self.accent(of: img)
+    }
+
     private func consume(_ data: Data) {
         buffer.append(data)
         while let nl = buffer.firstIndex(of: 0x0A) {
