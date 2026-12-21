@@ -82,6 +82,7 @@ final class NotchPanel: NSPanel {
     // MARK: - Notch
     private func startNotch() {
         guard panel == nil else { return }
+        refreshInstalledSaver()
         panel = NotchPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -200,6 +201,7 @@ final class NotchPanel: NSPanel {
         let menu = NSMenu()
         menu.addItem(withTitle: "Open Notch", action: #selector(openNotch), keyEquivalent: "").target = self
         menu.addItem(.separator())
+        menu.addItem(withTitle: "Preview Screen Saver", action: #selector(previewSaver), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(withTitle: "About Brim", action: #selector(openAbout), keyEquivalent: "").target = self
         menu.addItem(.separator())
@@ -210,7 +212,13 @@ final class NotchPanel: NSPanel {
 
     @objc func openNotch() { peek(state.tab, seconds: 3) }
     @objc func openSettings() { showSettings() }
+    @objc func previewSaver() { SaverPreview.shared.show(face: prefs.resolvedSaverFace, caption: prefs.saverCaption) }
     @objc func openAbout() { showSettings(pane: .about) }
+
+    /// Keeps an installed screen saver at the same version as the app.
+    func refreshInstalledSaver() {
+        if SaverInstaller.isInstalled && SaverInstaller.needsUpdate { try? SaverInstaller.install() }
+    }
 
     func showSettings(pane: SettingsPane = .general) {
         if settingsWindow == nil {
@@ -314,9 +322,9 @@ final class NotchPanel: NSPanel {
         showWelcome()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [self] in
             if let w = welcomeWindow { capture(w, to: dir.appendingPathComponent("welcome.png")); w.orderOut(nil) }
-            var panes: [SettingsPane] = [.general, .tabs, .watch, .legal]
+            var panes: [SettingsPane] = [.general, .tabs, .watch, .screensaver, .legal]
             @MainActor func next() {
-                guard let p = panes.first else { NSApp.terminate(nil); return }
+                guard let p = panes.first else { settingsWindow?.orderOut(nil); saverShots(dir, WatchFace.allCases); return }
                 panes.removeFirst()
                 showSettings(pane: p)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [self] in
@@ -325,6 +333,21 @@ final class NotchPanel: NSPanel {
                 }
             }
             next()
+        }
+    }
+
+    /// Full-screen showcase renders for the website, one per face.
+    private func saverShots(_ dir: URL, _ faces: [WatchFace]) {
+        guard let f = faces.first else { NSApp.terminate(nil); return }
+        try? FileManager.default.createDirectory(at: dir.appendingPathComponent("saver"), withIntermediateDirectories: true)
+        let size = NSSize(width: 1600, height: 1000)
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
+        w.contentView = NSHostingView(rootView: ShowcaseView(face: f).frame(width: size.width, height: size.height))
+        w.setFrameOrigin(NSPoint(x: -30000, y: 0)); w.orderFrontRegardless()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [self] in
+            capture(w, to: dir.appendingPathComponent("saver/\(f.rawValue).png"))
+            w.orderOut(nil)
+            saverShots(dir, Array(faces.dropFirst()))
         }
     }
 

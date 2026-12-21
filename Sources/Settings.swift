@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
-    case general, tabs, watch, clipboard, about, legal
-    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
+    case general, tabs, watch, screensaver, clipboard, about, legal
+    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .screensaver: "Screen Saver"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
     var symbol: String {
         switch self {
-        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .clipboard: "doc.on.clipboard"
+        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .screensaver: "sparkles.tv"; case .clipboard: "doc.on.clipboard"
         case .about: "info.circle"; case .legal: "doc.text"
         }
     }
@@ -15,6 +15,7 @@ enum SettingsPane: String, CaseIterable {
         case .general: AnyView(GeneralSettings(state: state, prefs: prefs))
         case .tabs: AnyView(TabsSettings(prefs: prefs, calendar: calendar))
         case .watch: AnyView(WatchSettings(prefs: prefs))
+        case .screensaver: AnyView(ScreenSaverSettings(prefs: prefs))
         case .clipboard: AnyView(ClipboardSettings(prefs: prefs, clipboard: clipboard))
         case .about: AnyView(AboutSettings())
         case .legal: AnyView(LegalSettings())
@@ -96,12 +97,10 @@ struct WatchSettings: View {
     var body: some View {
         Form {
             Section {
-                TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
-                        ForEach(WatchFace.allCases) { f in FaceCard(face: f, date: ctx.date, selected: prefs.watchFace == f) { prefs.watchFace = f } }
-                    }
-                    .padding(.vertical, 4)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                    ForEach(WatchFace.allCases) { f in FaceCard(face: f, selected: prefs.watchFace == f) { prefs.watchFace = f } }
                 }
+                .padding(.vertical, 4)
             } header: {
                 Text("Watch face")
             } footer: {
@@ -112,19 +111,18 @@ struct WatchSettings: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 560, height: 620)
+        .frame(width: 560, height: 700)
     }
 }
 
 struct FaceCard: View {
     let face: WatchFace
-    let date: Date
     let selected: Bool
     let action: () -> Void
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                WatchFaceView(face: face, date: date).frame(width: 110, height: 110).padding(.top, 4)
+                LiveFaceView(face: face, interval: 1).frame(width: 110, height: 110).padding(.top, 4)
                 Text(face.title).font(.system(size: 12, weight: .semibold))
                 Text(face.blurb).font(.caption2).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).lineLimit(2).frame(height: 26, alignment: .top)

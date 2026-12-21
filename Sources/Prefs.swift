@@ -27,7 +27,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var blurb: String {
         switch self {
         case .music: "Artwork, playback controls and seeking for any player."
-        case .clock: "A mechanical watch with a ticking seconds hand."
+        case .clock: "Ten mechanical watch faces, from feathered hands to a tourbillon."
         case .calendar: "This month and your next events, with one-click Join."
         case .timer: "A focus timer that counts down in the notch."
         case .system: "CPU, memory, disk and battery at a glance."
@@ -57,8 +57,12 @@ final class Prefs: ObservableObject {
     @Published var keepImages: Bool = get("keepImages", true) { didSet { Self.d.set(keepImages, forKey: "keepImages") } }
     @Published var timerSound: Bool = get("timerSound", true) { didSet { Self.d.set(timerSound, forKey: "timerSound") } }
     @Published var watchFace: WatchFace = WatchFace(rawValue: get("watchFace", "calibre")) ?? .calibre {
-        didSet { Self.d.set(watchFace.rawValue, forKey: "watchFace") }
+        didSet { Self.d.set(watchFace.rawValue, forKey: "watchFace"); if saverFace == "match" { SaverInstaller.sync() } }
     }
+    /// "match" follows the notch face; otherwise a WatchFace raw value.
+    @Published var saverFace: String = get("saverFace", "match") { didSet { Self.d.set(saverFace, forKey: "saverFace"); SaverInstaller.sync() } }
+    @Published var saverCaption: Bool = get("saverCaption", true) { didSet { Self.d.set(saverCaption, forKey: "saverCaption"); SaverInstaller.sync() } }
+    var resolvedSaverFace: WatchFace { WatchFace(rawValue: saverFace) ?? watchFace }
     @Published var acceptedTerms: Int = get("acceptedTerms", 0) { didSet { Self.d.set(acceptedTerms, forKey: "acceptedTerms") } }
 
     func isEnabled(_ t: Tab) -> Bool { enabledTabs.contains(t) }
