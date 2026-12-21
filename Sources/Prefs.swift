@@ -56,6 +56,9 @@ final class Prefs: ObservableObject {
     @Published var skipConcealed: Bool = get("skipConcealed", true) { didSet { Self.d.set(skipConcealed, forKey: "skipConcealed") } }
     @Published var keepImages: Bool = get("keepImages", true) { didSet { Self.d.set(keepImages, forKey: "keepImages") } }
     @Published var timerSound: Bool = get("timerSound", true) { didSet { Self.d.set(timerSound, forKey: "timerSound") } }
+    @Published var watchFace: WatchFace = WatchFace(rawValue: get("watchFace", "calibre")) ?? .calibre {
+        didSet { Self.d.set(watchFace.rawValue, forKey: "watchFace") }
+    }
     @Published var acceptedTerms: Int = get("acceptedTerms", 0) { didSet { Self.d.set(acceptedTerms, forKey: "acceptedTerms") } }
 
     func isEnabled(_ t: Tab) -> Bool { enabledTabs.contains(t) }

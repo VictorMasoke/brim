@@ -8,7 +8,7 @@ notch.addEventListener('click', e => { if (e.target.tagName !== 'A') notch.class
 // Tab tour
 const captions = {
   'tab-music': 'Artwork, play and pause, skip and drag-to-seek for Spotify, Music, Safari, Chrome and more. The bar takes its colour from the album art.',
-  'tab-clock': 'A mechanical watch with a power reserve and an open heart showing the balance wheel. The seconds hand ticks six times a second, like a real movement.',
+  'tab-clock': 'Six watch faces: click the watch to switch. Mechanical faces tick six times a second, like a real movement.',
   'tab-calendar': 'This month and your next three days. Meetings with Zoom, Meet or Teams links get a Join button.',
   'tab-timer': 'Pick a preset and start. The countdown stays beside the closed notch, and the notch opens when time is up.',
   'tab-system': 'CPU, memory, disk and battery. Brim only reads them while this tab is open.',

@@ -290,6 +290,14 @@ final class NotchPanel: NSPanel {
         if let img = wr.nsImage, let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
             try? rep.representation(using: .png, properties: [:])?.write(to: dir.appendingPathComponent("watch.png"))
         }
+        try? FileManager.default.createDirectory(at: dir.appendingPathComponent("faces"), withIntermediateDirectories: true)
+        for f in WatchFace.allCases {
+            let fr = ImageRenderer(content: WatchFaceView(face: f, date: cal.date(bySettingHour: 10, minute: 9, second: 36, of: now)!).frame(width: 300, height: 300))
+            fr.scale = 2
+            if let img = fr.nsImage, let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
+                try? rep.representation(using: .png, properties: [:])?.write(to: dir.appendingPathComponent("faces/\(f.rawValue).png"))
+            }
+        }
         state.menuOpen = true   // keep the pointer from collapsing the panel
         @MainActor func run(_ i: Int) {
             guard i < steps.count else { return windowsShots(dir) }
@@ -306,7 +314,7 @@ final class NotchPanel: NSPanel {
         showWelcome()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [self] in
             if let w = welcomeWindow { capture(w, to: dir.appendingPathComponent("welcome.png")); w.orderOut(nil) }
-            var panes: [SettingsPane] = [.general, .tabs, .legal]
+            var panes: [SettingsPane] = [.general, .tabs, .watch, .legal]
             @MainActor func next() {
                 guard let p = panes.first else { NSApp.terminate(nil); return }
                 panes.removeFirst()

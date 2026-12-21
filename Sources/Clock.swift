@@ -10,8 +10,12 @@ struct ClockPane: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
             HStack(spacing: 30) {
-                MechanicalWatch(date: ctx.date).frame(width: 148, height: 148)
-                DigitalReadout(date: ctx.date, use24h: prefs.use24h)
+                WatchFaceView(face: prefs.watchFace, date: ctx.date)
+                    .frame(width: 148, height: 148)
+                    .contentShape(Circle())
+                    .onTapGesture { withAnimation(.easeInOut(duration: 0.25)) { prefs.watchFace = prefs.watchFace.next } }
+                    .help("Click to change the watch face")
+                DigitalReadout(date: ctx.date, use24h: prefs.use24h, accent: prefs.watchFace.accent)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 16)
@@ -22,6 +26,7 @@ struct ClockPane: View {
 struct DigitalReadout: View {
     let date: Date
     let use24h: Bool
+    var accent: Color = .watchAccent
     var body: some View {
         let cal = Calendar.current
         let sec = cal.component(.second, from: date)
@@ -30,7 +35,7 @@ struct DigitalReadout: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(date.formatted(.dateTime.weekday(.wide)).uppercased())
                 .font(.system(size: 10, weight: .semibold)).tracking(2)
-                .foregroundStyle(Color.watchAccent)
+                .foregroundStyle(accent)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(hm).font(.system(size: 46, weight: .thin, design: .rounded).monospacedDigit())
                 Text(String(format: "%02d", sec))

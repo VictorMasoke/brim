@@ -4,7 +4,7 @@
 
 # Brim: a lightweight notch app for macOS
 
-**Turn the MacBook notch into Now Playing controls, a mechanical watch, your calendar, a focus timer, system stats and clipboard history.**
+**Turn the MacBook notch into Now Playing controls, six watch faces, your calendar, a focus timer, system stats and clipboard history.**
 Native Swift. About 4 MB. No tracking. Free.
 
 [**Download for Mac**](https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg) ·
@@ -28,6 +28,7 @@ Native Swift. About 4 MB. No tracking. Free.
 
 - [What is Brim?](#what-is-brim)
 - [Features](#features)
+- [Watch faces](#watch-faces)
 - [Screenshots](#screenshots)
 - [Download and install](#download-and-install)
 - [Usage](#usage)
@@ -53,7 +54,7 @@ It's built to be a **lightweight alternative to notch apps like Boring Notch**: 
 | | Tab | What it does |
 |---|---|---|
 | 🎵 | **Now Playing** | Artwork, play/pause, skip and **drag-to-seek** for any player that reports to macOS: Spotify, Apple Music, Safari, Chrome, Arc, VLC and more. Controls take their colour from the album art. |
-| ⌚ | **Mechanical watch** | Steel case, sunburst dial, power reserve, date window and an **open-heart window** showing the balance wheel beating at 3 Hz and the gear train turning. The seconds hand ticks 6× a second like a 21,600 bph movement. |
+| ⌚ | **Watch** | **Six watch faces** you can switch in Settings or by clicking the watch: Calibre (open-heart balance wheel at 3 Hz, power reserve), Bauhaus, Diver, Pilot, Moonphase (shows the real moon phase) and a Panda chronograph. Mechanical faces tick 6× a second like a 21,600 bph movement. |
 | 📅 | **Calendar** | This month at a glance plus your next three days of events. Meetings with Zoom, Google Meet, Teams, Webex or Whereby links get a one-click **Join** button. |
 | ⏱ | **Focus timer** | Pomodoro-style presets (5–60 min) with ±1 min nudges. The countdown sits beside the closed notch, and the notch opens with a chime when time is up. |
 | 📊 | **System** | CPU, memory, disk and battery rings, plus uptime and thermal state. Only read while the tab is open. |
@@ -66,6 +67,15 @@ It's also a full Mac app:
 - **Welcome screen** with Terms of Service and Privacy Policy on first launch
 - Works on **Macs without a notch**: Brim draws a small notch at the top of the screen
 - **Universal binary** for Apple silicon and Intel
+
+## Watch faces
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/assets/faces/calibre.png" width="200" alt="Calibre watch face with open-heart balance wheel"><br>**Calibre** | <img src="docs/assets/faces/bauhaus.png" width="200" alt="Bauhaus minimalist watch face"><br>**Bauhaus** | <img src="docs/assets/faces/diver.png" width="200" alt="Diver watch face with rotating bezel"><br>**Diver** |
+| <img src="docs/assets/faces/pilot.png" width="200" alt="Pilot watch face with large numerals"><br>**Pilot** | <img src="docs/assets/faces/moonphase.png" width="200" alt="Moonphase watch face with gold case"><br>**Moonphase** | <img src="docs/assets/faces/panda.png" width="200" alt="Panda chronograph watch face"><br>**Panda** |
+
+Choose a face in **Settings → Watch**, or click the watch in the notch to cycle through them.
 
 ## Screenshots
 
@@ -103,6 +113,7 @@ It's also a full Mac app:
 | Switch tabs | Click the icons at the top left of the panel |
 | Seek a track | Drag the progress bar |
 | Open the playing app | Click the album artwork |
+| Change watch face | Click the watch |
 | Copy a clipboard item again | Click its card. Hover it to pin or delete. |
 | Settings | `…` in the panel, the menu bar icon, or ⌘, |
 | Quit | `…` → Quit Brim, or the menu bar icon |
@@ -113,6 +124,7 @@ It's also a full Mac app:
 |---|---|
 | General | Launch at login · menu bar icon · open delay · haptics · show music/timer around the closed notch · artwork tint · 24-hour time · timer sound |
 | Tabs | Turn each tab on or off · calendar permission |
+| Watch | Choose from six watch faces · 24-hour time |
 | Clipboard | History size (20–200) · keep images · ignore concealed items · clear history |
 | About / Legal | Version, links, Terms of Service, Privacy Policy |
 
@@ -174,7 +186,8 @@ Sources/
   Notch.swift            App delegate, notch panel, hover logic, windows, menu bar item
   RootView.swift         Notch shape, header, live activity
   NowPlaying.swift       Media model and Now Playing tab
-  Clock.swift            Mechanical watch and digital readout
+  Clock.swift            Watch tab, Calibre face, digital readout
+  WatchFaces.swift       Bauhaus, Diver, Pilot, Moonphase and Panda faces
   CalendarTab.swift      EventKit model, month grid, events
   Timer.swift            Focus timer
   System.swift           CPU / memory / disk / battery
@@ -218,4 +231,4 @@ build.sh                 Build, install and release script
 © 2026 Brim. All rights reserved. The source is published for transparency and personal builds; see the [Terms of Service](https://victormasoke.github.io/brim/terms.html).
 Brim is not affiliated with Apple Inc. Mac and macOS are trademarks of Apple Inc. Brim uses private macOS frameworks that may change between macOS releases.
 
-<sub>Keywords: macOS notch app, MacBook notch utility, Dynamic Island for Mac, now playing menu bar, Spotify notch controls, clipboard manager for Mac, pomodoro timer Mac, mechanical watch widget, Boring Notch alternative, SwiftUI notch.</sub>
+<sub>Keywords: macOS notch app, watch faces for Mac, moonphase clock, MacBook notch utility, Dynamic Island for Mac, now playing menu bar, Spotify notch controls, clipboard manager for Mac, pomodoro timer Mac, mechanical watch widget, Boring Notch alternative, SwiftUI notch.</sub>

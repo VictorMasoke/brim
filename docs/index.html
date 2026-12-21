@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brim: a free, lightweight notch app for macOS</title>
-<meta name="description" content="Brim turns the MacBook notch into Now Playing controls, a mechanical watch, your calendar, a focus timer, system stats and clipboard history. Free, native, about 4 MB, no tracking.">
-<meta name="keywords" content="macOS notch app, MacBook notch, Dynamic Island for Mac, now playing macOS, clipboard manager mac, pomodoro timer mac, menu bar app, Boring Notch alternative, SwiftUI">
+<meta name="description" content="Brim turns the MacBook notch into Now Playing controls, six beautiful watch faces, your calendar, a focus timer, system stats and clipboard history. Free, native, about 4 MB, no tracking.">
+<meta name="keywords" content="macOS notch app, watch faces for Mac, moonphase clock mac, MacBook notch, Dynamic Island for Mac, now playing macOS, clipboard manager mac, pomodoro timer mac, menu bar app, Boring Notch alternative, SwiftUI">
 <link rel="canonical" href="https://victormasoke.github.io/brim/">
 <meta name="theme-color" content="#121A26">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -29,7 +29,7 @@
   "name": "Brim",
   "operatingSystem": "macOS 14 or later",
   "applicationCategory": "UtilitiesApplication",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "fileSize": "4MB",
   "downloadUrl": "https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg",
   "url": "https://victormasoke.github.io/brim/",
@@ -72,6 +72,7 @@
   <a class="brand" href="./"><img src="assets/icon-512.png" alt="" width="28" height="28"> Brim</a>
   <nav class="mono">
     <a href="#movement">Tour</a>
+    <a href="#faces">Faces</a>
     <a href="#complications">Features</a>
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
@@ -82,14 +83,14 @@
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow mono">Calibre BR-01 · macOS 14+ · Free</p>
+      <p class="eyebrow mono">Calibre BR-01 · Six faces · macOS 14+ · Free</p>
       <h1>Your notch,<br><em>wound and running.</em></h1>
       <p class="lede">Brim is a small native app that lives in the MacBook notch. Hover it to see what's playing, check a mechanical watch, glance at your next meeting, start a focus timer, or grab something you copied an hour ago.</p>
       <div class="actions">
         <a class="btn btn-solid" href="https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg">Download for Mac</a>
         <a class="btn btn-line" href="https://github.com/VictorMasoke/brim">View source on GitHub</a>
       </div>
-      <p class="fine mono">v1.0.0 · 4 MB · Apple silicon &amp; Intel</p>
+      <p class="fine mono">v1.1.0 · 4 MB · Apple silicon &amp; Intel</p>
     </div>
     <figure class="hero-watch">
       <img src="assets/watch.png" alt="Brim's mechanical watch face with power reserve and an open-heart balance wheel" width="340" height="340">
@@ -116,14 +117,30 @@
     <p class="caption" id="caption">Artwork, play and pause, skip and drag-to-seek for Spotify, Music, Safari, Chrome and more. The bar takes its colour from the album art.</p>
   </section>
 
-  <section id="complications">
+  <section id="faces">
     <div class="section-head">
       <span class="num mono">02</span>
+      <h2>Six faces to wear</h2>
+    </div>
+    <p class="body-col">Pick a face in Settings, or click the watch in the notch to cycle through them. Each has its own hands, markers and movement, from a quartz-ticking Bauhaus dial to a moonphase that shows tonight's moon.</p>
+    <div class="faces">
+      <figure><img src="assets/faces/calibre.png" alt="Brim Calibre watch face" loading="lazy" width="360" height="360"><figcaption><b>Calibre</b><span>Open heart, power reserve, sunburst dial</span></figcaption></figure>
+      <figure><img src="assets/faces/bauhaus.png" alt="Brim Bauhaus watch face" loading="lazy" width="360" height="360"><figcaption><b>Bauhaus</b><span>Clean white dial, quartz tick</span></figcaption></figure>
+      <figure><img src="assets/faces/diver.png" alt="Brim Diver watch face" loading="lazy" width="360" height="360"><figcaption><b>Diver</b><span>Rotating bezel and glowing markers</span></figcaption></figure>
+      <figure><img src="assets/faces/pilot.png" alt="Brim Pilot watch face" loading="lazy" width="360" height="360"><figcaption><b>Pilot</b><span>Matte black with large numerals</span></figcaption></figure>
+      <figure><img src="assets/faces/moonphase.png" alt="Brim Moonphase watch face" loading="lazy" width="360" height="360"><figcaption><b>Moonphase</b><span>Gold and green, showing today's moon</span></figcaption></figure>
+      <figure><img src="assets/faces/panda.png" alt="Brim Panda watch face" loading="lazy" width="360" height="360"><figcaption><b>Panda</b><span>Chronograph with black sub-dials</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="complications">
+    <div class="section-head">
+      <span class="num mono">03</span>
       <h2>Complications</h2>
     </div>
     <dl class="spec">
       <div><dt>Now Playing</dt><dd>Controls for any player that reports to macOS, with seeking and artwork-matched colour.</dd><dd class="mono">any player</dd></div>
-      <div><dt>Mechanical watch</dt><dd>Steel case, sunburst dial, power reserve, date window and an open heart showing the balance wheel and gear train.</dd><dd class="mono">21,600 bph</dd></div>
+      <div><dt>Watch</dt><dd>Six faces: Calibre with an open-heart balance wheel, Bauhaus, Diver, Pilot, a Moonphase showing the real phase of the moon, and a Panda chronograph.</dd><dd class="mono">6 faces</dd></div>
       <div><dt>Calendar</dt><dd>This month at a glance and your next three days, with a Join button for Zoom, Meet and Teams links.</dd><dd class="mono">read-only</dd></div>
       <div><dt>Focus timer</dt><dd>Presets from 5 to 60 minutes. The countdown sits beside the closed notch, and the notch opens when time is up.</dd><dd class="mono">5–99 min</dd></div>
       <div><dt>System</dt><dd>CPU, memory, disk and battery, read only while you're looking.</dd><dd class="mono">2 s refresh</dd></div>
@@ -133,7 +150,7 @@
 
   <section class="closed">
     <div class="section-head">
-      <span class="num mono">03</span>
+      <span class="num mono">04</span>
       <h2>Quiet when closed</h2>
     </div>
     <p class="body-col">When music or a timer is running, Brim widens the notch just enough to show it. Otherwise it's simply your notch.</p>
@@ -145,7 +162,7 @@
 
   <section class="mac">
     <div class="section-head">
-      <span class="num mono">04</span>
+      <span class="num mono">05</span>
       <h2>A proper Mac app</h2>
     </div>
     <p class="body-col">A native Settings window, a menu bar icon, launch at login, and a welcome screen that explains everything before Brim starts.</p>
@@ -157,7 +174,7 @@
 
   <section id="specs">
     <div class="section-head">
-      <span class="num mono">05</span>
+      <span class="num mono">06</span>
       <h2>Specifications</h2>
     </div>
     <table class="specs mono">
@@ -173,7 +190,7 @@
 
   <section id="install">
     <div class="section-head">
-      <span class="num mono">06</span>
+      <span class="num mono">07</span>
       <h2>Install</h2>
     </div>
     <ol class="steps">
@@ -187,7 +204,7 @@
 
   <section id="faq">
     <div class="section-head">
-      <span class="num mono">07</span>
+      <span class="num mono">08</span>
       <h2>Questions</h2>
     </div>
     <details><summary>Is Brim free?</summary><p>Yes. Brim is free to download and use.</p></details>

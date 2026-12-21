@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
-    case general, tabs, clipboard, about, legal
-    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
+    case general, tabs, watch, clipboard, about, legal
+    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
     var symbol: String {
         switch self {
-        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .clipboard: "doc.on.clipboard"
+        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .clipboard: "doc.on.clipboard"
         case .about: "info.circle"; case .legal: "doc.text"
         }
     }
@@ -14,6 +14,7 @@ enum SettingsPane: String, CaseIterable {
         switch self {
         case .general: AnyView(GeneralSettings(state: state, prefs: prefs))
         case .tabs: AnyView(TabsSettings(prefs: prefs, calendar: calendar))
+        case .watch: AnyView(WatchSettings(prefs: prefs))
         case .clipboard: AnyView(ClipboardSettings(prefs: prefs, clipboard: clipboard))
         case .about: AnyView(AboutSettings())
         case .legal: AnyView(LegalSettings())
@@ -44,13 +45,12 @@ struct GeneralSettings: View {
             Section("Now Playing") {
                 Toggle("Tint controls with album artwork colour", isOn: $prefs.artworkTint)
             }
-            Section("Watch & Timer") {
-                Toggle("24-hour time", isOn: $prefs.use24h)
+            Section("Timer") {
                 Toggle("Play a sound when the timer ends", isOn: $prefs.timerSound)
             }
         }
         .formStyle(.grouped)
-        .frame(width: 520, height: 600)
+        .frame(width: 520, height: 540)
     }
 }
 
@@ -88,6 +88,56 @@ struct TabsSettings: View {
         }
         .formStyle(.grouped)
         .frame(width: 520, height: 560)
+    }
+}
+
+struct WatchSettings: View {
+    @ObservedObject var prefs: Prefs
+    var body: some View {
+        Form {
+            Section {
+                TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                        ForEach(WatchFace.allCases) { f in FaceCard(face: f, date: ctx.date, selected: prefs.watchFace == f) { prefs.watchFace = f } }
+                    }
+                    .padding(.vertical, 4)
+                }
+            } header: {
+                Text("Watch face")
+            } footer: {
+                Text("Tip: click the watch in the notch to cycle through faces.").font(.caption).foregroundStyle(.secondary)
+            }
+            Section("Time") {
+                Toggle("24-hour time", isOn: $prefs.use24h)
+            }
+        }
+        .formStyle(.grouped)
+        .frame(width: 560, height: 620)
+    }
+}
+
+struct FaceCard: View {
+    let face: WatchFace
+    let date: Date
+    let selected: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                WatchFaceView(face: face, date: date).frame(width: 110, height: 110).padding(.top, 4)
+                Text(face.title).font(.system(size: 12, weight: .semibold))
+                Text(face.blurb).font(.caption2).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center).lineLimit(2).frame(height: 26, alignment: .top)
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(selected ? Color.accentColor.opacity(0.14) : Color.clear))
+            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(selected ? Color.accentColor : Color.secondary.opacity(0.2), lineWidth: selected ? 2 : 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(face.title) watch face")
     }
 }
 
