@@ -88,10 +88,6 @@ h2 { font-size: clamp(36px, 4.5vw, 56px); line-height: 1; }
 .faces img { width: min(220px, 100%); margin-inline: auto; }
 .faces figcaption { margin-top: calc(2.5 * var(--u)); display: grid; gap: 2px; text-align: center; }
 .faces figcaption b { font: 400 24px/1.1 var(--serif); }
-.saver-hero { margin: 0 0 calc(2 * var(--u)); }
-.saver-hero img, .saver-grid img { width: 100%; height: auto; display: block; }
-.saver-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(2 * var(--u)); }
-.saver-grid figcaption { margin-top: var(--u); color: var(--ink-2); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .faces figcaption span { color: var(--ink-2); font-size: 14px; }
 
 /* ── Spec list ────────────────────────────── */
@@ -139,8 +135,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); }
   .top nav a:not(:last-child) { display: none; }
   .hero, .pair { grid-template-columns: 1fr; }
   .faces { grid-template-columns: 1fr 1fr; }
-  .saver-grid { grid-template-columns: 1fr 1fr; }
-  .spec > div { grid-template-columns: 1fr; gap: var(--u); }
+    .spec > div { grid-template-columns: 1fr; gap: var(--u); }
   .spec dd.mono { text-align: left; }
   .stage { padding: calc(2 * var(--u)); }
   .specs th { width: 110px; }

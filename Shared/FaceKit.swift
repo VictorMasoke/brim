@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Shared by Brim.app and Brim.saver. Every face is drawn in a 148-point design square and
+// Every face is drawn in a 148-point design square and
 // scaled as vectors, so it is equally crisp in the notch and across a 6K display.
 
 extension Color {

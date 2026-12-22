@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
-    case general, tabs, watch, screensaver, clipboard, about, legal
-    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .screensaver: "Screen Saver"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
+    case general, tabs, watch, clipboard, about, legal
+    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
     var symbol: String {
         switch self {
-        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .screensaver: "sparkles.tv"; case .clipboard: "doc.on.clipboard"
+        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .clipboard: "doc.on.clipboard"
         case .about: "info.circle"; case .legal: "doc.text"
         }
     }
@@ -15,7 +15,6 @@ enum SettingsPane: String, CaseIterable {
         case .general: AnyView(GeneralSettings(state: state, prefs: prefs))
         case .tabs: AnyView(TabsSettings(prefs: prefs, calendar: calendar))
         case .watch: AnyView(WatchSettings(prefs: prefs))
-        case .screensaver: AnyView(ScreenSaverSettings(prefs: prefs))
         case .clipboard: AnyView(ClipboardSettings(prefs: prefs, clipboard: clipboard))
         case .about: AnyView(AboutSettings())
         case .legal: AnyView(LegalSettings())
