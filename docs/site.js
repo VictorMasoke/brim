@@ -7,14 +7,15 @@ notch.addEventListener('click', e => { if (e.target.tagName !== 'A') notch.class
 
 // Tab tour
 const captions = {
+  'tab-home': 'A bigger notch with everything at once: music, your watch, what\'s next, a live CPU graph, the focus timer and recent copies.',
   'tab-music': 'Artwork, play and pause, skip and drag-to-seek for Spotify, Music, Safari, Chrome and more. The bar takes its colour from the album art.',
-  'tab-clock': 'Six watch faces: click the watch to switch. Mechanical faces tick six times a second, like a real movement.',
+  'tab-clock': 'Seven watch faces: click the watch to switch. Faceted hands catch the light as they turn.',
   'tab-calendar': 'This month and your next three days. Meetings with Zoom, Meet or Teams links get a Join button.',
   'tab-timer': 'Pick a preset and start. The countdown stays beside the closed notch, and the notch opens when time is up.',
-  'tab-system': 'CPU, memory, disk and battery. Brim only reads them while this tab is open.',
+  'tab-system': 'Live scrolling graphs for CPU, every core, memory and network, plus disk and battery. Brim only reads them while this tab is open.',
   'tab-clipboard': 'Recent copies as cards. Click one to copy it again, or pin it to keep it. Password-manager copies are skipped.',
 };
-const names = { 'tab-music': 'Now Playing', 'tab-clock': 'Watch', 'tab-calendar': 'Calendar', 'tab-timer': 'Timer', 'tab-system': 'System', 'tab-clipboard': 'Clipboard' };
+const names = { 'tab-home': 'Overview', 'tab-music': 'Now Playing', 'tab-clock': 'Watch', 'tab-calendar': 'Calendar', 'tab-timer': 'Timer', 'tab-system': 'System', 'tab-clipboard': 'Clipboard' };
 const shot = document.getElementById('shot');
 const caption = document.getElementById('caption');
 Object.keys(captions).forEach(k => { const i = new Image(); i.src = `assets/${k}.png`; });

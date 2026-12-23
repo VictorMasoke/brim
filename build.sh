@@ -16,12 +16,15 @@ clang -O2 -fobjc-arc -dynamiclib -arch arm64 -arch x86_64 -mmacosx-version-min=1
   Adapter/MediaAdapter.m -o "$APP/Contents/Resources/MediaAdapter.dylib"
 
 
+PIDS=()
+rm -rf build/obj && mkdir -p build/obj
 for ARCH in arm64 x86_64; do
   swiftc -O -swift-version 5 -target $ARCH-apple-macos14.0 Sources/*.swift Shared/*.swift \
     -framework ServiceManagement -framework EventKit -framework IOKit \
     -o build/obj/Brim-$ARCH &
+  PIDS+=($!)
 done
-wait
+for P in $PIDS; do wait $P || { echo "Build failed"; exit 1; }; done
 lipo -create build/obj/Brim-arm64 build/obj/Brim-x86_64 -output "$APP/Contents/MacOS/Brim"
 
 codesign --force --deep --sign - "$APP" >/dev/null

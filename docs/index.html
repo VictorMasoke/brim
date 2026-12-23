@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brim: a free, lightweight notch app for macOS</title>
-<meta name="description" content="Brim turns the MacBook notch into Now Playing controls, ten detailed watch faces, your calendar, a focus timer, system stats and clipboard history. Free, native, about 5 MB, no tracking.">
+<meta name="description" content="Brim turns the MacBook notch into an Overview of your day, Now Playing controls, seven fine watch faces, your calendar, a focus timer, live system graphs and clipboard history, with seasonal themes. Free, native, no tracking.">
 <meta name="keywords" content="macOS notch app, watch faces for Mac, tourbillon watch face mac, moonphase clock mac, MacBook notch, Dynamic Island for Mac, now playing macOS, clipboard manager mac, pomodoro timer mac, menu bar app, Boring Notch alternative, SwiftUI">
 <link rel="canonical" href="https://victormasoke.github.io/brim/">
 <meta name="theme-color" content="#121A26">
@@ -29,7 +29,7 @@
   "name": "Brim",
   "operatingSystem": "macOS 14 or later",
   "applicationCategory": "UtilitiesApplication",
-  "softwareVersion": "1.3.0",
+  "softwareVersion": "1.4.0",
   "fileSize": "5MB",
   "downloadUrl": "https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg",
   "url": "https://victormasoke.github.io/brim/",
@@ -83,28 +83,29 @@
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow mono">Calibre BR-01 · Ten faces · macOS 14+ · Free</p>
+      <p class="eyebrow mono">Perpetual · Seven faces · Seasonal themes · macOS 14+ · Free</p>
       <h1>Your notch,<br><em>wound and running.</em></h1>
-      <p class="lede">Brim is a small native app that lives in the MacBook notch. Hover it to see what's playing, check a mechanical watch, glance at your next meeting, start a focus timer, or grab something you copied an hour ago.</p>
+      <p class="lede">Brim is a small native app that lives in the MacBook notch. Hover it for an Overview of your day, see what's playing, check a fine watch, glance at your next meeting, watch your Mac's vitals, or grab something you copied an hour ago.</p>
       <div class="actions">
         <a class="btn btn-solid" href="https://github.com/VictorMasoke/brim/releases/latest/download/Brim.dmg">Download for Mac</a>
         <a class="btn btn-line" href="https://github.com/VictorMasoke/brim">View source on GitHub</a>
       </div>
-      <p class="fine mono">v1.3.0 · 5 MB · Apple silicon &amp; Intel</p>
+      <p class="fine mono">v1.4.0 · 6 MB · Apple silicon &amp; Intel</p>
     </div>
     <figure class="hero-watch">
-      <img src="assets/watch.png" alt="Brim's mechanical watch face with power reserve and an open-heart balance wheel" width="340" height="340">
-      <figcaption class="mono">Balance at 3 Hz · seconds tick 6×/s</figcaption>
+      <img src="assets/watch.png" alt="Brim's Perpetual watch face: rose gold case, salmon dial, day, date and month sub-dials and a moon phase" width="340" height="340">
+      <figcaption class="mono">Perpetual calendar · today's moon</figcaption>
     </figure>
   </section>
 
   <section class="movement" id="movement">
     <div class="section-head">
       <span class="num mono">01</span>
-      <h2>Six tabs, one notch</h2>
+      <h2>Seven tabs, one notch</h2>
     </div>
     <div class="tabs mono" role="tablist">
-      <button role="tab" aria-selected="true" data-shot="tab-music">Now Playing</button>
+      <button role="tab" aria-selected="true" data-shot="tab-home">Overview</button>
+      <button role="tab" data-shot="tab-music">Now Playing</button>
       <button role="tab" data-shot="tab-clock">Watch</button>
       <button role="tab" data-shot="tab-calendar">Calendar</button>
       <button role="tab" data-shot="tab-timer">Timer</button>
@@ -112,49 +113,62 @@
       <button role="tab" data-shot="tab-clipboard">Clipboard</button>
     </div>
     <div class="stage">
-      <img id="shot" src="assets/tab-music.png" alt="Brim expanded in the notch showing the Now Playing tab" width="1240" height="452">
+      <img id="shot" src="assets/tab-home.png" alt="Brim expanded in the notch showing the Overview tab" width="1796" height="729">
     </div>
-    <p class="caption" id="caption">Artwork, play and pause, skip and drag-to-seek for Spotify, Music, Safari, Chrome and more. The bar takes its colour from the album art.</p>
+    <p class="caption" id="caption">A bigger notch with everything at once: music, your watch, what's next, a live CPU graph, the focus timer and recent copies.</p>
   </section>
 
   <section id="faces">
     <div class="section-head">
       <span class="num mono">02</span>
-      <h2>Ten faces to wear</h2>
+      <h2>Seven faces to wear</h2>
     </div>
-    <p class="body-col">Pick a face in Settings, or click the watch in the notch to cycle through them. Each has its own hands, markers and movement: Seraph's feathered hands over mother-of-pearl, a tourbillon cage that turns once a minute, a star chart that follows tonight's sky, and a moonphase that shows tonight's moon.</p>
+    <p class="body-col">Pick a face in Settings, or click the watch in the notch to cycle through them. The hands and applied markers are faceted: each half catches the light by where it points, so the shine moves as the hands turn. Perpetual shows today's day, date, month and moon.</p>
     <div class="faces">
-      <figure><img src="assets/faces/seraph.png" alt="Brim Seraph watch face" loading="lazy" width="360" height="360"><figcaption><b>Seraph</b><span>Pearl, wings and feathered hands</span></figcaption></figure>
-      <figure><img src="assets/faces/tourbillon.png" alt="Brim Tourbillon watch face" loading="lazy" width="360" height="360"><figcaption><b>Tourbillon</b><span>Skeleton movement, cage turns each minute</span></figcaption></figure>
-      <figure><img src="assets/faces/guilloche.png" alt="Brim Guilloché watch face" loading="lazy" width="360" height="360"><figcaption><b>Guilloché</b><span>Engine-turned silver, blued hands</span></figcaption></figure>
-      <figure><img src="assets/faces/nocturne.png" alt="Brim Nocturne watch face" loading="lazy" width="360" height="360"><figcaption><b>Nocturne</b><span>Aventurine and tonight's southern sky</span></figcaption></figure>
-      <figure><img src="assets/faces/calibre.png" alt="Brim Calibre watch face" loading="lazy" width="360" height="360"><figcaption><b>Calibre</b><span>Open heart, power reserve, sunburst dial</span></figcaption></figure>
-      <figure><img src="assets/faces/moonphase.png" alt="Brim Moonphase watch face" loading="lazy" width="360" height="360"><figcaption><b>Moonphase</b><span>Gold and green, showing today's moon</span></figcaption></figure>
-      <figure><img src="assets/faces/panda.png" alt="Brim Panda watch face" loading="lazy" width="360" height="360"><figcaption><b>Panda</b><span>Chronograph with black sub-dials</span></figcaption></figure>
+      <figure><img src="assets/faces/seraph.png" alt="Brim Seraph watch face: mother-of-pearl dial, gold wings, halo and feathered gold hands" loading="lazy" width="360" height="360"><figcaption><b>Seraph</b><span>Pearl, wings and feathered hands</span></figcaption></figure>
+      <figure><img src="assets/faces/perpetual.png" alt="Brim Perpetual watch face: rose gold case, salmon dial, day, date and month sub-dials and a moon phase" loading="lazy" width="360" height="360"><figcaption><b>Perpetual</b><span>Rose gold calendar with today's moon</span></figcaption></figure>
+      <figure><img src="assets/faces/email.png" alt="Brim Émail watch face: white enamel dial, serif numerals, railway track and blued moon hands" loading="lazy" width="360" height="360"><figcaption><b>Émail</b><span>Fired white enamel, blued steel hands</span></figcaption></figure>
+      <figure><img src="assets/faces/meteorite.png" alt="Brim Météorite watch face: grey crystalline dial, faceted steel indices and dauphine hands" loading="lazy" width="360" height="360"><figcaption><b>Météorite</b><span>Crystal-patterned dial, faceted hands</span></figcaption></figure>
       <figure><img src="assets/faces/diver.png" alt="Brim Diver watch face" loading="lazy" width="360" height="360"><figcaption><b>Diver</b><span>Rotating bezel and glowing markers</span></figcaption></figure>
       <figure><img src="assets/faces/pilot.png" alt="Brim Pilot watch face" loading="lazy" width="360" height="360"><figcaption><b>Pilot</b><span>Matte black with large numerals</span></figcaption></figure>
       <figure><img src="assets/faces/bauhaus.png" alt="Brim Bauhaus watch face" loading="lazy" width="360" height="360"><figcaption><b>Bauhaus</b><span>Clean white dial, quartz tick</span></figcaption></figure>
     </div>
   </section>
 
-  <section id="complications">
+  <section id="themes">
     <div class="section-head">
       <span class="num mono">03</span>
+      <h2>Dressed for the season</h2>
+    </div>
+    <p class="body-col">Themes switch on by themselves around each holiday, or pick one any time in Settings. The notch stays black; a living layer moves behind your content.</p>
+    <div class="themes">
+      <figure><img src="assets/themes/christmas.png" alt="Brim with the Christmas theme: falling snow and twinkling lights" loading="lazy"><figcaption class="mono">Christmas · snow and lights</figcaption></figure>
+      <figure><img src="assets/themes/newYear.png" alt="Brim with the New Year theme: gold fireworks" loading="lazy"><figcaption class="mono">New Year · fireworks</figcaption></figure>
+      <figure><img src="assets/themes/easter.png" alt="Brim with the Easter theme: pastel eggs and petals" loading="lazy"><figcaption class="mono">Easter · eggs and petals</figcaption></figure>
+      <figure><img src="assets/themes/independence.png" alt="Brim with the Zimbabwe Independence Day theme: a ribbon and confetti in the flag's colours" loading="lazy"><figcaption class="mono">Independence Day · Zimbabwe</figcaption></figure>
+      <figure><img src="assets/themes/africaDay.png" alt="Brim with the Africa Day theme: a glowing horizon and a woven band" loading="lazy"><figcaption class="mono">Africa Day · 25 May</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="complications">
+    <div class="section-head">
+      <span class="num mono">04</span>
       <h2>Complications</h2>
     </div>
     <dl class="spec">
-      <div><dt>Now Playing</dt><dd>Controls for any player that reports to macOS, with seeking and artwork-matched colour.</dd><dd class="mono">any player</dd></div>
-      <div><dt>Watch</dt><dd>Ten faces, from Seraph with feathered hands and a flying Tourbillon to a Nocturne star chart, Guilloché, Calibre, Moonphase, Panda, Diver, Pilot and Bauhaus.</dd><dd class="mono">10 faces</dd></div>
+      <div><dt>Overview</dt><dd>A bigger notch with your music, watch, next events, a live CPU graph, the focus timer and recent copies together.</dd><dd class="mono">at a glance</dd></div>
+      <div><dt>Now Playing</dt><dd>Controls for any player that reports to macOS, with seeking, artwork-matched colour and a soft glow from the album art.</dd><dd class="mono">any player</dd></div>
+      <div><dt>Watch</dt><dd>Seven faces: Seraph with feathered hands, a Perpetual calendar with moon phase, Émail enamel, Météorite, Diver, Pilot and Bauhaus.</dd><dd class="mono">7 faces</dd></div>
       <div><dt>Calendar</dt><dd>This month at a glance and your next three days, with a Join button for Zoom, Meet and Teams links.</dd><dd class="mono">read-only</dd></div>
       <div><dt>Focus timer</dt><dd>Presets from 5 to 60 minutes. The countdown sits beside the closed notch, and the notch opens when time is up.</dd><dd class="mono">5–99 min</dd></div>
-      <div><dt>System</dt><dd>CPU, memory, disk and battery, read only while you're looking.</dd><dd class="mono">2 s refresh</dd></div>
+      <div><dt>System</dt><dd>Live scrolling graphs for CPU, every core, memory and network up and down, plus disk and battery. Read only while you're looking.</dd><dd class="mono">2 s refresh</dd></div>
       <div><dt>Clipboard history</dt><dd>Your recent copies as cards. Click to copy again, pin what matters. Password-manager copies are skipped.</dd><dd class="mono">up to 200</dd></div>
     </dl>
   </section>
 
   <section class="closed">
     <div class="section-head">
-      <span class="num mono">04</span>
+      <span class="num mono">05</span>
       <h2>Quiet when closed</h2>
     </div>
     <p class="body-col">When music or a timer is running, Brim widens the notch just enough to show it. Otherwise it's simply your notch.</p>
@@ -166,7 +180,7 @@
 
   <section class="mac">
     <div class="section-head">
-      <span class="num mono">05</span>
+      <span class="num mono">06</span>
       <h2>A proper Mac app</h2>
     </div>
     <p class="body-col">A native Settings window, a menu bar icon, launch at login, and a welcome screen that explains everything before Brim starts.</p>
@@ -178,13 +192,13 @@
 
   <section id="specs">
     <div class="section-head">
-      <span class="num mono">06</span>
+      <span class="num mono">07</span>
       <h2>Specifications</h2>
     </div>
     <table class="specs mono">
-      <tr><th>Size</th><td>About 5 MB, universal (Apple silicon + Intel)</td></tr>
+      <tr><th>Size</th><td>About 6 MB, universal (Apple silicon + Intel)</td></tr>
       <tr><th>Memory</th><td>About 40 MB when idle</td></tr>
-      <tr><th>CPU</th><td>Under 1% when idle. The watch only redraws while it's on screen.</td></tr>
+      <tr><th>CPU</th><td>About 1% when closed. Animations, graphs and themes only run while the notch is open.</td></tr>
       <tr><th>Requires</th><td>macOS 14 Sonoma or later. Notch optional.</td></tr>
       <tr><th>Network</th><td>None. No accounts, analytics or tracking.</td></tr>
       <tr><th>Built with</th><td>Swift, SwiftUI, AppKit. No third-party code.</td></tr>
@@ -194,7 +208,7 @@
 
   <section id="install">
     <div class="section-head">
-      <span class="num mono">07</span>
+      <span class="num mono">08</span>
       <h2>Install</h2>
     </div>
     <ol class="steps">
@@ -208,14 +222,15 @@
 
   <section id="faq">
     <div class="section-head">
-      <span class="num mono">08</span>
+      <span class="num mono">09</span>
       <h2>Questions</h2>
     </div>
+    <details><summary>When do the themes appear?</summary><p>On Automatic, Christmas runs 1–26 December, New Year 27 December – 6 January, Easter around Easter Sunday, Zimbabwe's Independence Day around 18 April and Africa Day around 25 May. You can choose any theme, or turn them off, in Settings → Themes.</p></details>
     <details><summary>Is Brim free?</summary><p>Yes. Brim is free to download and use.</p></details>
     <details><summary>Does it work on Macs without a notch?</summary><p>Yes. Brim draws a small notch at the top centre of the screen and works the same way.</p></details>
     <details><summary>Which music apps are supported?</summary><p>Any app that reports what's playing to macOS, including Spotify, Apple Music, Safari, Chrome, Arc and VLC.</p></details>
     <details><summary>Does Brim collect my data?</summary><p>No. It makes no network requests. Clipboard history is saved only on your Mac, and you can clear it any time. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
-    <details><summary>How is it different from other notch apps like Boring Notch?</summary><p>Brim is built to stay small: one native binary with no dependencies, about 40 MB of memory, and features that only run while you're looking at them. It also has its own extras, including a mechanical watch, a calendar with Join links, a focus timer and system stats.</p></details>
+    <details><summary>How is it different from other notch apps like Boring Notch?</summary><p>Brim is built to stay small: one native binary with no dependencies, about 40 MB of memory, and features that only run while you're looking at them. It also has its own extras, including fine watch faces, an Overview tab, seasonal themes, a calendar with Join links, a focus timer and live system graphs.</p></details>
     <details><summary>Can I use a watch face as a screen saver?</summary><p>Brim stays in the notch. For a full-screen clock screen saver, try <a href="https://victormasoke.github.io/nguva/">Nguva</a>, a free companion app from the same maker.</p></details>
     <details><summary>Why does macOS warn me when I first open it?</summary><p>Brim isn't notarised by Apple yet. The source is open on GitHub, so you can read it or build it yourself.</p></details>
   </section>

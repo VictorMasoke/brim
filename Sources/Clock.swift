@@ -10,9 +10,12 @@ struct ClockPane: View {
                 .contentShape(Circle())
                 .onTapGesture { withAnimation(.easeInOut(duration: 0.25)) { prefs.watchFace = prefs.watchFace.next } }
                 .help("Click to change the watch face")
+                .shadow(color: prefs.watchFace.accent.opacity(0.25), radius: 24)
+                .bloom(0)
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
                 DigitalReadout(date: ctx.date, use24h: prefs.use24h, accent: prefs.watchFace.accent)
             }
+            .bloom(0.08)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 16)
@@ -34,8 +37,11 @@ struct DigitalReadout: View {
                 .foregroundStyle(accent)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(hm).font(.system(size: 46, weight: .thin, design: .rounded).monospacedDigit())
+                    .contentTransition(.numericText())
                 Text(String(format: "%02d", sec))
                     .font(.system(size: 16, weight: .regular, design: .rounded).monospacedDigit())
+                    .contentTransition(.numericText(countsDown: false))
+                    .animation(.spring(response: 0.35), value: sec)
                     .foregroundStyle(.white.opacity(0.4))
                 if !use24h {
                     Text(cal.component(.hour, from: date) < 12 ? "AM" : "PM")

@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
-    case general, tabs, watch, clipboard, about, legal
-    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
+    case general, tabs, watch, themes, clipboard, about, legal
+    var title: String { switch self { case .general: "General"; case .tabs: "Tabs"; case .watch: "Watch"; case .themes: "Themes"; case .clipboard: "Clipboard"; case .about: "About"; case .legal: "Legal" } }
     var symbol: String {
         switch self {
-        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .clipboard: "doc.on.clipboard"
+        case .general: "gearshape"; case .tabs: "square.grid.2x2"; case .watch: "watch.analog"; case .themes: "sparkles"; case .clipboard: "doc.on.clipboard"
         case .about: "info.circle"; case .legal: "doc.text"
         }
     }
@@ -15,6 +15,7 @@ enum SettingsPane: String, CaseIterable {
         case .general: AnyView(GeneralSettings(state: state, prefs: prefs))
         case .tabs: AnyView(TabsSettings(prefs: prefs, calendar: calendar))
         case .watch: AnyView(WatchSettings(prefs: prefs))
+        case .themes: AnyView(ThemeSettings(prefs: prefs))
         case .clipboard: AnyView(ClipboardSettings(prefs: prefs, clipboard: clipboard))
         case .about: AnyView(AboutSettings())
         case .legal: AnyView(LegalSettings())
@@ -44,6 +45,7 @@ struct GeneralSettings: View {
             }
             Section("Now Playing") {
                 Toggle("Tint controls with album artwork colour", isOn: $prefs.artworkTint)
+                Toggle("Soft glow from the artwork while music plays", isOn: $prefs.artworkBackdrop)
             }
             Section("Timer") {
                 Toggle("Play a sound when the timer ends", isOn: $prefs.timerSound)
@@ -51,6 +53,59 @@ struct GeneralSettings: View {
         }
         .formStyle(.grouped)
         .frame(width: 520, height: 540)
+    }
+}
+
+struct ThemeSettings: View {
+    @ObservedObject var prefs: Prefs
+    var body: some View {
+        let auto = Theme.automatic()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Themes recolour Brim and add a living layer behind the open notch. The notch itself always stays black.")
+                    .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                ThemeRow(title: "Automatic", detail: "Follows the calendar. Today: \(auto.title).", theme: auto,
+                         selected: prefs.themeMode == "auto") { prefs.themeMode = "auto" }
+                ForEach(Theme.allCases) { t in
+                    ThemeRow(title: t.title, detail: t.blurb, theme: t, selected: prefs.themeMode == t.rawValue) { prefs.themeMode = t.rawValue }
+                }
+            }
+            .padding(20)
+        }
+        .frame(width: 560, height: 640)
+    }
+}
+
+private struct ThemeRow: View {
+    let title: String
+    let detail: String
+    let theme: Theme
+    let selected: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Color.black
+                    ThemeLayer(theme: theme)
+                    Text(theme.greeting ?? "Brim").font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .foregroundStyle(theme.accent)
+                }
+                .frame(width: 170, height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.system(size: 13, weight: .semibold))
+                    Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 18)).foregroundStyle(selected ? Color.accentColor : .secondary)
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.primary.opacity(selected ? 0.08 : 0.03)))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 

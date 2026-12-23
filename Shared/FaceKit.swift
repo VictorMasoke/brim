@@ -10,66 +10,55 @@ extension Color {
 }
 
 enum WatchFace: String, CaseIterable, Identifiable {
-    case calibre, seraph, tourbillon, guilloche, nocturne, moonphase, panda, diver, pilot, bauhaus
+    case seraph, perpetual, email, meteorite, diver, pilot, bauhaus
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .calibre: "Calibre"; case .seraph: "Seraph"; case .tourbillon: "Tourbillon"; case .guilloche: "Guilloché"
-        case .nocturne: "Nocturne"; case .bauhaus: "Bauhaus"; case .diver: "Diver"
-        case .pilot: "Pilot"; case .moonphase: "Moonphase"; case .panda: "Panda"
+        case .seraph: "Seraph"; case .perpetual: "Perpetual"; case .email: "Émail"; case .meteorite: "Météorite"
+        case .diver: "Diver"; case .pilot: "Pilot"; case .bauhaus: "Bauhaus"
         }
     }
     var blurb: String {
         switch self {
-        case .calibre: "Open heart, power reserve, sunburst dial"
         case .seraph: "Pearl, wings and feathered hands"
-        case .tourbillon: "Skeleton movement, cage turns each minute"
-        case .guilloche: "Engine-turned silver, blued hands"
-        case .nocturne: "Aventurine and tonight's southern sky"
-        case .bauhaus: "Clean white dial, quartz tick"
+        case .perpetual: "Rose gold calendar with today's moon"
+        case .email: "Fired white enamel, blued steel hands"
+        case .meteorite: "Crystal-patterned dial, faceted hands"
         case .diver: "Rotating bezel and glowing markers"
         case .pilot: "Matte black with large numerals"
-        case .moonphase: "Gold and green with today's moon"
-        case .panda: "Chronograph with black sub-dials"
+        case .bauhaus: "Clean white dial, quartz tick"
         }
     }
     /// Colour for the weekday label beside the watch.
     var accent: Color {
         switch self {
-        case .calibre: .watchAccent
         case .seraph: Color(0.95, 0.83, 0.56)
-        case .tourbillon: Color(0.93, 0.66, 0.55)
-        case .guilloche: Color(0.45, 0.58, 0.95)
-        case .nocturne: Color(0.98, 0.84, 0.5)
+        case .perpetual: Color(0.98, 0.74, 0.62)
+        case .email: Color(0.5, 0.64, 1)
+        case .meteorite: Color(0.86, 0.88, 0.92)
         case .bauhaus: Color(0.9, 0.2, 0.15)
         case .diver: Color(1, 0.45, 0.1)
         case .pilot: Color(white: 0.75)
-        case .moonphase: Color(0.92, 0.78, 0.48)
-        case .panda: Color(0.95, 0.25, 0.2)
         }
     }
     var next: WatchFace { let all = Self.allCases; return all[(all.firstIndex(of: self)! + 1) % all.count] }
 
     var art: FaceArt {
         switch self {
-        case .calibre: CalibreFace.art
         case .seraph: SeraphFace.art
-        case .tourbillon: TourbillonFace.art
-        case .guilloche: GuillocheFace.art
-        case .nocturne: NocturneFace.art
+        case .perpetual: PerpetualFace.art
+        case .email: EmailFace.art
+        case .meteorite: MeteoriteFace.art
         case .bauhaus: BauhausFace.art
         case .diver: DiverFace.art
         case .pilot: PilotFace.art
-        case .moonphase: MoonphaseFace.art
-        case .panda: PandaFace.art
         }
     }
-    /// How often the moving layer must redraw. Faces with a visible balance or cage need real frames.
+    /// How often the moving layer must redraw.
     var frameInterval: Double {
         switch self {
-        case .calibre, .tourbillon: 1.0 / 30
         case .bauhaus: 1.0 / 4
-        case .seraph, .nocturne: 1.0 / 16
+        case .seraph, .meteorite: 1.0 / 16
         default: 1.0 / 12
         }
     }

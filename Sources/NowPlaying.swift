@@ -1,4 +1,5 @@
 import AppKit
+import CoreImage
 import SwiftUI
 
 final class NowPlayingModel: ObservableObject {
@@ -7,7 +8,9 @@ final class NowPlayingModel: ObservableObject {
     @Published var album = ""
     @Published var duration: Double = 0
     @Published var isPlaying = false
-    @Published var artwork: NSImage?
+    @Published var artwork: NSImage? { didSet { backdrop = artwork.map(Self.soften) } }
+    /// A tiny copy of the artwork; scaled up it is a soft wash of its colours.
+    @Published private(set) var backdrop: NSImage?
     @Published var accent: Color = .white
     @Published var bundleID: String?
     private(set) var elapsed: Double = 0
@@ -122,6 +125,17 @@ final class NowPlayingModel: ObservableObject {
         if let accent { withAnimation(.easeInOut(duration: 0.6)) { self.accent = accent } }
     }
 
+    /// Shrinks and blurs the artwork once, so the backdrop is a smooth wash wherever it is drawn.
+    static func soften(_ img: NSImage) -> NSImage {
+        var rect = NSRect(origin: .zero, size: img.size)
+        guard let cg = img.cgImage(forProposedRect: &rect, context: nil, hints: nil) else { return img }
+        let side: CGFloat = 96
+        let small = CIImage(cgImage: cg).transformed(by: CGAffineTransform(scaleX: side / CGFloat(cg.width), y: side / CGFloat(cg.height)))
+        let blurred = small.clampedToExtent().applyingGaussianBlur(sigma: 9).applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 1.5]).cropped(to: CGRect(x: 0, y: 0, width: side, height: side))
+        guard let out = CIContext().createCGImage(blurred, from: CGRect(x: 0, y: 0, width: side, height: side)) else { return img }
+        return NSImage(cgImage: out, size: NSSize(width: side, height: side))
+    }
+
     /// Average colour of the artwork, lifted so it reads on black.
     static func accent(of img: NSImage) -> Color {
         var rect = NSRect(origin: .zero, size: img.size)
@@ -164,6 +178,7 @@ struct NowPlayingView: View {
                 }
                 .buttonStyle(.plain)
                 .help("Open source app")
+                .bloom(0)
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(player.title).font(.system(size: 16, weight: .semibold)).lineLimit(1)
@@ -181,6 +196,7 @@ struct NowPlayingView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .padding(.vertical, 6)
+                .bloom(0.08)
             }
             .padding(.horizontal, 10)
         }

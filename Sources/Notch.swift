@@ -13,7 +13,13 @@ final class NotchState: ObservableObject {
     var menuOpen = false
     var holdUntil = Date.distantPast
 
-    var expandedSize: CGSize { CGSize(width: max(620, notchSize.width + 400), height: notchSize.height + 168) }
+    var expandedSize: CGSize {
+        switch tab {
+        case .home: CGSize(width: max(900, notchSize.width + 660), height: notchSize.height + 330)
+        case .system: CGSize(width: max(700, notchSize.width + 470), height: notchSize.height + 200)
+        default: CGSize(width: max(640, notchSize.width + 410), height: notchSize.height + 182)
+        }
+    }
     func collapsedSize(live: Bool) -> CGSize {
         live ? CGSize(width: notchSize.width + 2 * (notchSize.height + 24), height: notchSize.height) : notchSize
     }
@@ -49,7 +55,7 @@ final class NotchPanel: NSPanel {
     private var monitors: [Any] = []
     private var pendingWork: DispatchWorkItem?
     private var bag = Set<AnyCancellable>()
-    private let canvas = CGSize(width: 820, height: 260)
+    private let canvas = CGSize(width: 1100, height: 440)
 
     var isLive: Bool { prefs.liveActivity && (player.isPlaying || timer.isRunning) }
 
@@ -277,6 +283,7 @@ final class NotchPanel: NSPanel {
     private func marketingShots(to dir: URL) {
         startNotch()
         player.stop(); player.loadDemo()
+        system.loadDemo()
         clipboard.loadDemo()
         timer.set(minutes: 25)
         calendar.demo = true
@@ -294,6 +301,11 @@ final class NotchPanel: NSPanel {
         var steps: [(String, () -> Void)] = []
         steps.append(("live-music", { self.setExpanded(false) }))
         for t in Tab.allCases { steps.append(("tab-\(t.rawValue)", { self.state.tab = t; self.setExpanded(true) })) }
+        let savedTheme = prefs.themeMode
+        for th in Theme.allCases where th != .standard {
+            steps.append(("theme-\(th.rawValue)", { self.prefs.themeMode = th.rawValue; self.state.tab = .home; self.setExpanded(true) }))
+        }
+        steps.append(("theme-reset", { self.prefs.themeMode = savedTheme }))
         steps.append(("live-timer", { self.setExpanded(false); self.player.isPlaying = false; self.timer.startPause() }))
         let wr = ImageRenderer(content: MechanicalWatch(date: cal.date(bySettingHour: 10, minute: 9, second: 36, of: now)!).frame(width: 340, height: 340))
         wr.scale = 2
@@ -324,7 +336,7 @@ final class NotchPanel: NSPanel {
         showWelcome()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [self] in
             if let w = welcomeWindow { capture(w, to: dir.appendingPathComponent("welcome.png")); w.orderOut(nil) }
-            var panes: [SettingsPane] = [.general, .tabs, .watch, .legal]
+            var panes: [SettingsPane] = [.general, .tabs, .watch, .themes, .legal]
             @MainActor func next() {
                 guard let p = panes.first else { settingsWindow?.orderOut(nil); NSApp.terminate(nil); return }
                 panes.removeFirst()

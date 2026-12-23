@@ -59,6 +59,7 @@ final class CalendarModel: ObservableObject {
 }
 
 struct CalendarPane: View {
+    @Environment(\.brimAccent) private var accent
     @ObservedObject var model: CalendarModel
 
     var body: some View {
@@ -83,7 +84,7 @@ struct CalendarPane: View {
                     }
                 } else if model.events.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        Image(systemName: "sparkles").foregroundStyle(Color.watchAccent)
+                        Image(systemName: "sparkles").foregroundStyle(accent)
                         Text("Nothing scheduled").font(.system(size: 13, weight: .semibold))
                         Text("Your next three days are clear.").font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
                     }
@@ -103,6 +104,7 @@ struct CalendarPane: View {
 }
 
 struct EventRow: View {
+    @Environment(\.brimAccent) private var accent
     let event: DisplayEvent
     var body: some View {
         let now = Date()
@@ -111,7 +113,7 @@ struct EventRow: View {
             RoundedRectangle(cornerRadius: 2).fill(event.color).frame(width: 3, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text(event.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
-                Text(when(now: now, ongoing: ongoing)).font(.system(size: 10.5)).foregroundStyle(ongoing ? Color.watchAccent : .white.opacity(0.5))
+                Text(when(now: now, ongoing: ongoing)).font(.system(size: 10.5)).foregroundStyle(ongoing ? accent : .white.opacity(0.5))
             }
             Spacer(minLength: 4)
             if let url = event.joinURL {
@@ -141,6 +143,7 @@ struct EventRow: View {
 }
 
 struct MonthGrid: View {
+    @Environment(\.brimAccent) private var accent
     let date: Date
     var body: some View {
         let cal = Calendar.current
@@ -162,7 +165,7 @@ struct MonthGrid: View {
                         let n = i - lead + 1
                         Text("\(n)").font(.system(size: 10, weight: n == today ? .bold : .regular).monospacedDigit())
                             .frame(width: 20, height: 16)
-                            .background { if n == today { Capsule().fill(Color.watchAccent) } }
+                            .background { if n == today { Capsule().fill(accent) } }
                             .foregroundStyle(n == today ? .black : .white.opacity(n < today ? 0.35 : 0.85))
                     }
                 }

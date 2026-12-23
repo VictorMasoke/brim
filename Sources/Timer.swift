@@ -52,6 +52,7 @@ final class TimerModel: ObservableObject {
 }
 
 struct TimerPane: View {
+    @Environment(\.brimAccent) private var accent
     @ObservedObject var model: TimerModel
     private let presets: [Double] = [5, 10, 15, 25, 45, 60]
 
@@ -63,7 +64,7 @@ struct TimerPane: View {
                 ZStack {
                     Circle().stroke(.white.opacity(0.1), lineWidth: 6)
                     Circle().trim(from: 0, to: frac)
-                        .stroke(Color.watchAccent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                        .stroke(accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .animation(.linear(duration: 0.25), value: frac)
                     VStack(spacing: 2) {
@@ -82,7 +83,7 @@ struct TimerPane: View {
                         Button { model.set(minutes: m) } label: {
                             Text("\(Int(m))m").font(.system(size: 11, weight: .semibold))
                                 .frame(width: 38, height: 24)
-                                .background(Capsule().fill(on ? Color.watchAccent.opacity(0.9) : .white.opacity(0.08)))
+                                .background(Capsule().fill(on ? accent.opacity(0.9) : .white.opacity(0.08)))
                                 .foregroundStyle(on ? .black : .white.opacity(model.isRunning ? 0.3 : 0.8))
                         }
                         .buttonStyle(PressStyle())

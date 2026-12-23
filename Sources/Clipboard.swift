@@ -136,6 +136,7 @@ struct ClipboardPane: View {
 }
 
 struct ClipCard: View {
+    @Environment(\.brimAccent) private var accent
     let item: ClipItem
     @ObservedObject var model: ClipboardModel
     @Local private var hover = false
@@ -150,7 +151,7 @@ struct ClipCard: View {
                 Spacer(minLength: 0)
                 if hover || item.pinned {
                     Button { model.togglePin(item) } label: { Image(systemName: item.pinned ? "pin.fill" : "pin") }
-                        .buttonStyle(.plain).foregroundStyle(item.pinned ? Color.watchAccent : .white.opacity(0.6))
+                        .buttonStyle(.plain).foregroundStyle(item.pinned ? accent : .white.opacity(0.6))
                 }
                 if hover {
                     Button { withAnimation { model.remove(item) } } label: { Image(systemName: "xmark") }
